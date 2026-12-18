@@ -21,7 +21,7 @@
 <style>
 /* VOICE: 공공데이터 서비스. 중립적이고 차분하며 근거를 먼저 보여 준다.
    IDEA: 의회 회의록과 통계 연보처럼, 숫자 옆에 항상 출처가 붙는 장부.
-   PICTURE: 17개 시·도 타일 지도와 의원별 7개 항목 레이더.
+   PICTURE: 17개 시·도 타일 지도와 의원별 5개 항목 레이더.
    COLOUR/TYPE: 파랑→보라→분홍 그라데이션 히어로, 파스텔 바탕, 분홍 점수, 금은동 메달과 별점. 정당색은 정당 칩에만. 제목 Do Hyeon, 본문 Noto Sans KR.
    LAYOUT: 상단 내비게이션 + 화면별 섹션, 1200px 안쪽, 모바일은 한 열. */
 :root{color-scheme:light dark;
@@ -208,7 +208,7 @@ td.n,.nw{white-space:nowrap}
     </div>
     <div class="card">
       <details class="fold" id="region-fold"><summary><h2 class="h2" id="region-title">의회별 수집 상태</h2></summary>
-      <p class="sub">데이터 충족률은 7개 평가 항목 배점 중 실제로 근거를 모은 항목의 비율입니다. <b>기록 공개</b>는 의원 점수와 별개로, 그 의회가 의정활동 기록을 누리집에 얼마나 내놓고 있는지를 보여 줍니다. 대표발의자가 나온 의안 목록, 발언 의원이 나온 시정질문·자유발언 목록, 의원별 출석률, 그리고 가장 최근 기록 날짜를 봅니다. 저희가 수집하면서 누리집에서 찾을 수 있었는지가 기준입니다.</p>
+      <p class="sub">데이터 충족률은 5개 평가 항목 배점(85점) 중 실제로 근거를 모은 항목의 비율입니다. <b>기록 공개</b>는 의원 점수와 별개로, 그 의회가 의정활동 기록을 누리집에 얼마나 내놓고 있는지를 보여 줍니다. 대표발의자가 나온 의안 목록, 발언 의원이 나온 시정질문·자유발언 목록, 의원별 출석률, 그리고 가장 최근 기록 날짜를 봅니다. 저희가 수집하면서 누리집에서 찾을 수 있었는지가 기준입니다.</p>
       <style>.op{display:inline-block;font-weight:800;font-size:12.5px;padding:2px 8px;border-radius:999px}.op-hi{background:light-dark(#dcf5e3,#173a24);color:light-dark(#11663a,#8fe0ad)}.op-mid{background:light-dark(#fff1c7,#3b3011);color:light-dark(#7a5a00,#ffd77a)}.op-lo{background:light-dark(#fbd9d6,#3e1c1c);color:light-dark(#9b1c1c,#ffb3ad)}.opi{display:inline-flex;flex-wrap:wrap;gap:4px 8px;font-size:12.5px}.opi .ok{color:light-dark(#11663a,#8fe0ad)}.opi .no{color:var(--muted)}</style>
       <div class="scroll"><table class="stack" id="council-table"><thead><tr><th>의회</th><th>구분</th><th>상태</th><th class="n">의원</th><th class="n">근거</th><th class="n">충족률</th><th>기록 공개</th></tr></thead><tbody></tbody></table></div>
       </details>
@@ -338,7 +338,7 @@ td.n,.nw{white-space:nowrap}
     <div class="card"><b>05. 직책과 직무에 따른 차이를 고려합니다</b>의장은 회의 진행과 의회 운영을 맡는 자리라 일반 의원과 의정활동 방식이 다릅니다. 그래서 의장은 순위 산정에서 뺍니다. 회기 결정처럼 의회 운영을 위한 형식적·절차적 안건도 평가에 넣지 않습니다.</div>
   </div>
 
-  <div class="card" style="margin-bottom:16px"><h2 class="h2">7개 평가 항목과 배점 (100점)</h2><p class="sub">지방자치법이 정한 지방의회의 주요 권한과 기능인 조례 제정·개정, 예산·결산 심의, 행정사무감사, 집행기관에 대한 질문을 중심으로 평가 항목을 구성했습니다. 여기에 주민 대표로서의 소통 활동과 공약 이행을 더했습니다. 정치적 성향이나 개인적 평판이 아니라, 공식 기록으로 확인할 수 있는 의정활동 실적만으로 산출합니다.</p>
+  <div class="card" style="margin-bottom:16px"><h2 class="h2">5개 평가 항목과 배점 (85점 → 100점 환산)</h2><p class="sub">지방자치법이 정한 지방의회의 주요 권한과 기능인 조례 제정·개정, 예산·결산 심의, 행정사무감사, 집행기관에 대한 질문을 중심으로 평가 항목을 구성했습니다. 주민 소통(간담회·민원)과 공약 이행은 전국 의회에서 같은 기준의 공식 자료를 확보할 수 없어 2026년 12월 19일 점수 항목에서 뺐습니다. 주민 소통은 정보공개청구로 의원별 자료를 받은 의회만 의원 화면에 참고 정보로 보여 드립니다(점수 미반영). 정치적 성향이나 개인적 평판이 아니라, 공식 기록으로 확인할 수 있는 의정활동 실적만으로 산출합니다.</p>
     <div class="scroll"><table class="stack why" id="w-table"><thead><tr><th>항목</th><th class="n">배점</th><th>무엇을 세나요</th><th>왜 이 배점인가요</th><th>수집 현황</th></tr></thead><tbody></tbody></table></div>
     <h3 style="margin:16px 0 6px;font-size:15px">평가 결과 이용 안내</h3>
     <ul class="sub" style="margin:0;padding-left:18px;line-height:1.8">
@@ -365,8 +365,8 @@ td.n,.nw{white-space:nowrap}
       </ol></div>
   </div>
 
-  <div class="card" style="margin-top:16px"><h2 class="h2">점수 산출 예시</h2><p class="sub">의정활동 점수가 어떻게 계산되는지 가상의 사례로 살펴봅니다. 이 의회의 항목별 기준값(의장을 뺀 최고 원점수)을 입법활동 8.0점, 정책 및 질의 14.0점으로 가정합니다.</p><div class="scroll"><table class="ex"><thead><tr><th>구분</th><th>계산 방법</th><th style="text-align:right">산출 결과</th></tr></thead><tbody><tr><td>입법활동 원점수</td><td>제정 2건 × 3 + 개정 1건 × 2</td><td>8.0점</td></tr><tr><td>입법활동 항목 점수</td><td>25 × (8.0 ÷ 8.0)</td><td>25.0 / 25점</td></tr><tr><td>정책 및 질의 원점수</td><td>구두질문 2건 × 3 + 서면질문 0건 × 1 + 자유발언 1건 × 1</td><td>7.0점</td></tr><tr><td>정책 및 질의 항목 점수</td><td>15 × (7.0 ÷ 14.0)</td><td>7.5 / 15점</td></tr><tr><td>출석 항목 점수</td><td>15 × (33회 ÷ 33회)</td><td>15.0 / 15점</td></tr><tr><td>수집 항목 점수 합계</td><td>25.0 + 7.5 + 15.0</td><td>47.5 / 55점</td></tr><tr><td>종합 환산점수</td><td>(47.5 ÷ 55) × 100</td><td><b>86.4점</b></td></tr><tr><td>데이터 충족률</td><td>(55 ÷ 100) × 100</td><td><b>55%</b></td></tr></tbody></table></div>
-<p class="sub" style="margin-top:10px">전체 7개 평가 항목 가운데 자료를 확보한 3개 항목의 배점은 모두 55점입니다. 이 항목에서 나온 47.5점을 100점 만점으로 환산하면 86.4점입니다. 나머지 4개 미수집 항목은 0점으로 처리하지 않고 계산에서 뺍니다.</p>
+  <div class="card" style="margin-top:16px"><h2 class="h2">점수 산출 예시</h2><p class="sub">의정활동 점수가 어떻게 계산되는지 가상의 사례로 살펴봅니다. 이 의회의 항목별 기준값(의장을 뺀 최고 원점수)을 입법활동 8.0점, 정책 및 질의 14.0점으로 가정합니다.</p><div class="scroll"><table class="ex"><thead><tr><th>구분</th><th>계산 방법</th><th style="text-align:right">산출 결과</th></tr></thead><tbody><tr><td>입법활동 원점수</td><td>제정 2건 × 3 + 개정 1건 × 2</td><td>8.0점</td></tr><tr><td>입법활동 항목 점수</td><td>25 × (8.0 ÷ 8.0)</td><td>25.0 / 25점</td></tr><tr><td>정책 및 질의 원점수</td><td>구두질문 2건 × 3 + 서면질문 0건 × 1 + 자유발언 1건 × 1</td><td>7.0점</td></tr><tr><td>정책 및 질의 항목 점수</td><td>15 × (7.0 ÷ 14.0)</td><td>7.5 / 15점</td></tr><tr><td>출석 항목 점수</td><td>15 × (33회 ÷ 33회)</td><td>15.0 / 15점</td></tr><tr><td>수집 항목 점수 합계</td><td>25.0 + 7.5 + 15.0</td><td>47.5 / 55점</td></tr><tr><td>종합 환산점수</td><td>(47.5 ÷ 55) × 100</td><td><b>86.4점</b></td></tr><tr><td>데이터 충족률</td><td>(55 ÷ 85) × 100</td><td><b>65%</b></td></tr></tbody></table></div>
+<p class="sub" style="margin-top:10px">전체 5개 평가 항목(배점 합계 85점) 가운데 자료를 확보한 3개 항목의 배점은 모두 55점입니다. 이 항목에서 나온 47.5점을 100점 만점으로 환산하면 86.4점입니다. 나머지 2개 미수집 항목은 0점으로 처리하지 않고 계산에서 뺍니다.</p>
 <p class="sub">※ 위 사례는 산출 방식을 설명하기 위한 예시입니다. 종합 환산점수는 확보한 자료의 범위에 따라 달라질 수 있으니 반드시 데이터 충족률과 함께 확인해 주세요.</p></div>
 
   <div class="grid g2" style="margin-top:16px">
@@ -404,6 +404,7 @@ td.n,.nw{white-space:nowrap}
         <li>사실 정보만 싣고 AI 요약·분석은 넣지 않습니다. 나중에 넣게 되면 'AI 분석'이라고 따로 표시합니다.</li>
       </ul></div>
     <div class="card"><h2 class="h2">갱신 이력</h2><div class="scroll"><table class="stack"><thead><tr><th>날짜</th><th>내용</th></tr></thead><tbody>
+      <tr><td data-l="날짜">2026-12-19</td><td data-l="내용">평가 항목을 7개에서 5개로 정리: 전국 의회에서 같은 기준의 공식 자료를 확보할 수 없는 주민 소통(10점)·공약 이행(5점)을 점수에서 뺌. 두 항목은 모든 의회에서 미수집이었으므로 점수·순위 변동 없음, 데이터 충족률은 배점 합계 85점 기준으로 다시 계산. 주민 소통은 정보공개청구 회신을 받은 의회(파주)만 의원 화면에 참고 정보로 표시</td></tr>
       <tr><td data-l="날짜">2026-12-10</td><td data-l="내용">기준 정리: 회기 결정·위원 선임·특별위원회 구성·출석 요구 등 절차 안건과 철회·대표발의자 미확인 의안 353건을 의안 건수와 근거 목록에서 제외(점수 영향 거의 없음)</td></tr>
       <tr><td data-l="날짜">2026-12-10</td><td data-l="내용">전국 241곳 공식 기록 대조 점검: 의원 명단 전원 일치 확인, 빠진 의안·발언·질문 약 210건 추가(수원·화천·서울·경기도의회 등)</td></tr>
       <tr><td data-l="날짜">2026-12-10</td><td data-l="내용">전국 243곳 전체 공개. 기록이 없던 의회(부산 서구·철원·진천·영양 등)를 회의록·국회도서관 CLIK로 보강, 정보공개청구 회신으로 5곳 출석 반영, 의원 1,356명 개별 프로필 연결</td></tr>
@@ -784,11 +785,10 @@ const CATS = [
   {k:'attend', n:'출석 및 성실도', d:'본회의 출석률', avail:true, part:'경기 광주만 (의회 공개 출석률)'},
   {k:'audit', n:'행정사무감사', d:'지적사항, 개선 요구, 후속 조치', avail:false},
   {k:'policy', n:'정책 및 질의', d:'시·도정 질문, 5분 자유발언, 정책 제안', avail:true, part:'질문·5분발언 수집'},
-  {k:'budget', n:'예산·결산', d:'예산 심의, 낭비 지적, 사업 개선', avail:false},
-  {k:'comm', n:'주민 소통', d:'간담회, 공청회, 민원 해결', avail:false},
-  {k:'pledge', n:'공약 이행', d:'공약 추진 현황과 이행 실적', avail:false}
+  {k:'budget', n:'예산·결산', d:'예산 심의, 낭비 지적, 사업 개선', avail:false}
 ];
-const DEF_W = {legis:25, attend:15, audit:15, policy:15, budget:15, comm:10, pledge:5};
+const DEF_W = {legis:25, attend:15, audit:15, policy:15, budget:15};
+const TOTW = Object.values(DEF_W).reduce((a, b) => a + b, 0); // 배점 합계 85
 const DEF_P = {bill_new:3, bill_amend:2, bill_repeal:1, question_oral:3, question_written:1, speech:1};
 const PT_LABEL = {bill_new:'조례 제정·전부개정', bill_amend:'조례 일부개정', bill_repeal:'조례 폐지', question_oral:'본회의 시정질문', question_written:'서면질문', speech:'5분 자유발언'};
 const TYPE_LABEL = {bill_new:'조례 제정·전부개정', bill_amend:'조례 일부개정', bill_repeal:'조례 폐지', bill_other:'건의·결의·절차 안건', question_oral:'시정질문(본회의)', question_written:'시정질문(서면)', speech:'5분 자유발언'};
@@ -808,7 +808,7 @@ const fmt = (n, d = 1) => n == null ? '—' : Number(n).toFixed(d);
 // 의회마다 실제로 근거를 모은 항목. 없는 항목은 0점이 아니라 계산에서 뺀다.
 const COVER = {daegu:['legis', 'policy'], gyeongju:['legis', 'policy'], gjcouncil:['legis', 'policy', 'attend'], ggc:['legis', 'policy'], changwon:['legis', 'policy', 'attend'], suwon:['legis', 'policy'], gyeongnam:['legis', 'policy'], tongyeong:['legis', 'policy', 'attend'], seoul:['legis', 'policy', 'attend']};
 const covC = (cid) => (COVER[cid] || []).reduce((t, k) => t + (+W[k] || 0), 0);
-const coverPct = (cid) => Math.round(covC(cid));
+const coverPct = (cid) => Math.round(covC(cid) / TOTW * 100);
 const covRange = () => { const v = doneIds().map(coverPct); const lo = Math.min(...v), hi = Math.max(...v); return lo === hi ? lo + '%' : lo + '~' + hi + '%'; };
 const starHtml = (n) => n == null ? '<span class="sub" style="font-size:12.5px">의장 · 순위 제외</span>' : starHtml0(n);
 const starHtml0 = (n) => '<span class="stars" aria-label="별 ' + n + '개">' + '★'.repeat(n) + '<span class="off">' + '★'.repeat(5 - n) + '</span></span>';
@@ -1077,7 +1077,7 @@ function compute() {
     const top = (k) => Math.max(0, ...pool.map((s) => s.raw[k]));
     const max = {legis:top('legis'), policy:top('policy')};
     list.forEach((s) => {
-      s.cat = {}; s.att = ATT[s.id] || null; s.cov = cov; s.ref = max;
+      s.cat = {}; s.att = ATT[s.id] || null; s.cov = cov / TOTW * 100; s.ref = max;
       CATS.forEach((c) => {
         if (!have.includes(c.k)) { s.cat[c.k] = null; return; }
         if (c.k === 'attend') { s.cat[c.k] = s.att ? s.att.present / s.att.days * (+W[c.k] || 0) : null; return; }  // 출석률 그대로 (100% = 만점)
@@ -1407,6 +1407,10 @@ function radar(svg, members) {
   const ro = new ResizeObserver(draw); ro.observe(svg); draw();
 }
 
+const commHtml = (mid) => { const c = (DATA.comm || []).find((x) => x.m === mid); if (!c) return '';
+  return '<div class="card" style="margin-top:16px"><h2 class="h2">주민 소통 활동 <span class="sub" style="font-size:13px">참고 정보 · 점수 미반영</span></h2><p class="sub">' + esc(c.src) + ' · 기간 ' + esc(c.per) + '. 의원이 주최·주관한 간담회 등과 민원 처리 건수를 의회가 집계해 보낸 자료입니다. 다른 의회와 같은 기준으로 비교할 수 없어 점수에는 넣지 않습니다.</p>' +
+    '<div class="big"><div><div class="l">간담회·공청회·토론회·의정보고회</div><div class="v" style="font-size:28px">' + c.meet + '건</div></div><div><div class="l">민원 접수 · 처리 완료</div><div class="v" style="font-size:28px">' + (c.recv == null ? '<span class="na" style="font-size:16px">집계 자료 없음</span>' : c.recv + ' · ' + c.done + '건') + '</div>' + (c.ing ? '<div class="l">처리 중 ' + c.ing + '건</div>' : '') + '</div></div>' +
+    (c.ev.length ? '<ul class="sub" style="margin:8px 0 0;padding-left:18px;line-height:1.7">' + c.ev.map((e) => '<li>' + esc(e) + '</li>').join('') + '</ul>' : '') + '</div>'; };
 // ---------- 의원 상세 ----------
 function renderMember(mid) {
   const s = byId[mid], body = document.getElementById('member-body');
@@ -1415,12 +1419,12 @@ function renderMember(mid) {
   const nHave = CATS.filter((c) => s.cat[c.k] != null).length;
   const catRows = CATS.map((c) => '<div><span>' + c.n + '</span>' + (s.cat[c.k] != null ? '<div class="track"><div class="fill" style="width:' + (W[c.k] ? s.cat[c.k] / W[c.k] * 100 : 0) + '%"></div></div><span style="text-align:right;font-variant-numeric:tabular-nums">' + fmt(s.cat[c.k]) + ' / ' + W[c.k] + '</span>' : '<span class="na">미수집 (점수 계산에서 제외)</span><span class="na" style="text-align:right">— / ' + W[c.k] + '</span>') + '</div>').join('');
   body.innerHTML = '<div class="card"><div class="ph"><div class="avatar" aria-hidden="true">' + esc(s.n.slice(0, 1)) + '</div><div><h1 class="h1" style="margin:0">' + esc(s.n) + '</h1><div>' + esc(s.council.name) + ' · ' + esc(s.d) + ' ' + chip(s.p) + '</div>' + (isThin(s.c) ? '<div class="sub" style="margin:4px 0 0;color:#b45309">⚠ 이 의회는 공식 누리집에 공개된 의정활동 자료가 부족해, 점수가 일부 항목만으로 산출되었습니다. 실제 활동보다 낮게 나올 수 있습니다.</div>' : '') + '<div class="sub" style="margin:2px 0 0">평가기간 2026.07 ~ ' + esc(s.council.collected) + ' (수집일 기준)</div></div></div>' +
-    '<div class="prof"><div><div class="big"><div><div class="l">환산점수</div><div class="v" style="color:var(--pink)">' + fmt(s.score) + '</div><div class="l">' + starHtml(s.stars) + '</div></div><div><div class="l">같은 의회 순위</div><div class="v">' + (s.rank == null ? '—' : s.rank + '위') + '</div><div class="l">' + (s.rank == null ? '의장은 순위 제외' : s.of + '명 중') + '</div></div><div><div class="l">데이터 충족률</div><div class="v">' + Math.round(s.cov) + '%</div><div class="l">7개 중 ' + nHave + '개 항목</div></div></div>' +
+    '<div class="prof"><div><div class="big"><div><div class="l">환산점수</div><div class="v" style="color:var(--pink)">' + fmt(s.score) + '</div><div class="l">' + starHtml(s.stars) + '</div></div><div><div class="l">같은 의회 순위</div><div class="v">' + (s.rank == null ? '—' : s.rank + '위') + '</div><div class="l">' + (s.rank == null ? '의장은 순위 제외' : s.of + '명 중') + '</div></div><div><div class="l">데이터 충족률</div><div class="v">' + Math.round(s.cov) + '%</div><div class="l">' + CATS.length + '개 중 ' + nHave + '개 항목</div></div></div>' +
     '<div class="big"><div><div class="l">조례 대표발의</div><div class="v" style="font-size:28px">' + (s.bill_new + s.bill_amend) + '건</div><div class="l">제정 ' + s.bill_new + ' · 개정 ' + s.bill_amend + '</div></div><div><div class="l">시정질문</div><div class="v" style="font-size:28px">' + (s.question_oral + s.question_written) + '건</div><div class="l">본회의 ' + s.question_oral + ' · 서면 ' + s.question_written + '</div></div><div><div class="l">출석률</div>' + (s.att ? '<div class="v" style="font-size:28px">' + Math.round(s.att.present / s.att.days * 100) + '%</div><div class="l">' + s.att.present + '/' + s.att.days + '일 · <a href="' + esc(safeUrl(s.att.u)) + '" target="_blank" rel="noopener">원문</a></div>' : '<div class="v na" style="font-size:28px">미수집</div><div class="l">5분발언 ' + s.speech + '건</div>') + '</div></div>' +
     '<h2 class="h2" style="margin-top:14px">항목별 점수</h2><div class="catlist">' + catRows + '</div>' +
     '<div class="actions"><button class="btn" type="button" id="d-cmp">' + (cmp.includes(mid) ? '비교에서 빼기' : '비교에 추가') + '</button><button class="btn" type="button" id="d-rep">리포트 저장</button><a class="btn" href="#report" id="d-err" style="text-decoration:none;display:inline-flex;align-items:center">이 의원 오류 신고</a>' + (safeUrl(s.u) ? '<a class="btn" href="' + esc(safeUrl(s.u)) + '" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">' + (SC.filter((x) => x.c === s.c && x.u === s.u).length > 2 ? '의회 의원 소개 (목록)' : '의회 공식 프로필') + '</a>' : '') + '</div><p class="sub" id="d-msg"></p></div>' +
-    '<div><h2 class="h2">7개 항목 레이더</h2><p class="sub">점선 축은 미수집 항목입니다. 0점이 아니라 비어 있는 것이라, 수집된 축만 이어집니다.</p><div class="fig" role="img" aria-label="' + esc(s.n) + ' 항목별 점수 레이더"><svg id="d-radar"></svg></div></div></div></div>' +
-    '<div class="card" style="margin-top:16px"><h2 class="h2">근거 ' + acts.length + '건</h2><p class="sub">제목을 누르면 의회 공식 페이지가 열립니다.</p><div class="scroll"><table class="stack"><thead><tr><th>번호</th><th>활동일</th><th>항목</th><th>내용</th><th>회기·의안</th><th>수집일</th><th>검증</th></tr></thead><tbody>' +
+    '<div><h2 class="h2">5개 항목 레이더</h2><p class="sub">점선 축은 미수집 항목입니다. 0점이 아니라 비어 있는 것이라, 수집된 축만 이어집니다.</p><div class="fig" role="img" aria-label="' + esc(s.n) + ' 항목별 점수 레이더"><svg id="d-radar"></svg></div></div></div></div>' +
+    commHtml(mid) + '<div class="card" style="margin-top:16px"><h2 class="h2">근거 ' + acts.length + '건</h2><p class="sub">제목을 누르면 의회 공식 페이지가 열립니다.</p><div class="scroll"><table class="stack"><thead><tr><th>번호</th><th>활동일</th><th>항목</th><th>내용</th><th>회기·의안</th><th>수집일</th><th>검증</th></tr></thead><tbody>' +
     (acts.map((a) => '<tr><td data-l="번호" class="nw">' + esc(a.id) + '</td><td data-l="활동일" class="nw">' + esc(a.d) + '</td><td data-l="항목">' + esc(TYPE_LABEL[a.t]) + '</td><td data-l="내용">' + (safeUrl(a.u) ? '<a href="' + esc(safeUrl(a.u)) + '" target="_blank" rel="noopener">' + esc(a.ti) + '</a>' : esc(a.ti)) + '</td><td data-l="회기·의안">' + esc(a.b ? '의안 제' + a.b + '호' : a.s) + '</td><td data-l="수집일" class="nw">' + esc(a.c) + '</td><td data-l="검증"><span class="vs ' + (vLabel(a) === '원문 대조 완료' ? 'ok' : vLabel(a) === '대표발의자 확인 중' ? 'warn' : 'link') + '">' + esc(vLabel(a)) + '</span></td></tr>').join('') || '<tr><td colspan="7">제10대 기간 중 수집된 근거가 없습니다.</td></tr>') + '</tbody></table></div></div>';
   radar(document.getElementById('d-radar'), [s]);
   document.getElementById('d-cmp').addEventListener('click', () => { if (cmp.includes(mid)) cmp = cmp.filter((x) => x !== mid); else if (cmp.length < 4) cmp.push(mid); store.set('cmp', cmp); renderMember(mid); });
@@ -1475,9 +1479,7 @@ const WHY = {
   attend:['본회의 출석률 (의회 공개 통계·정보공개청구 회신 기준)', '회의 참석은 의정활동의 기본 책무입니다. 다만 출석률만으로 활동의 내용과 성과를 판단하기 어려워 적정 배점을 둡니다.'],
   audit:['행정사무감사 지적사항, 시정요구·건의 건수', '집행기관의 행정 운영을 점검하고 개선을 요구하는, 지방의회의 핵심 견제·감시 기능입니다.'],
   policy:['시·도정 및 시·군·구정 질문(구두·서면), 5분 자유발언', '지역 현안을 공론화하고 집행기관에 답변을 요구하며 정책 개선 방향을 제안하는 활동입니다.'],
-  budget:['예산·결산 심사 과정의 질의 건수', '주민의 세금이 적절하게 편성·집행되는지 점검하는 활동으로, 지방재정의 건전성과 책임성을 지키는 주요 기능입니다.'],
-  comm:['주민간담회·공청회·토론회 개최, 민원 처리 실적', '주민 의견을 모아 지역 현안을 의정활동에 반영하는 활동입니다. 의회마다 기록·공개 방식이 달라 이를 고려해 배점을 정했습니다.'],
-  pledge:['공식 자료로 확인할 수 있는 공약 이행 실적', '주민과의 약속에 대한 책임성을 보는 항목입니다. 객관적인 자료 확보와 검증의 한계를 고려해 배점을 정했습니다.']
+  budget:['예산·결산 심사 과정의 질의 건수', '주민의 세금이 적절하게 편성·집행되는지 점검하는 활동으로, 지방재정의 건전성과 책임성을 지키는 주요 기능입니다.']
 };
 const PWHY = [
   ['bill_new', '조례 제정·전부개정', '없던 제도를 새로 만드는 일입니다. 조문 작성, 비용 추계, 입법예고, 관계 기관 협의까지 거쳐야 합니다.'],
