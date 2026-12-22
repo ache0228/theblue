@@ -1278,7 +1278,7 @@ function renderHome() {
   document.getElementById('kpis').innerHTML = [
     ['수집 완료 의회', done.length + '곳', '광역 ' + done.filter((c) => c.type === '광역').length + ' · 기초 ' + done.filter((c) => c.type === '기초').length + ' / 전국 243'],
     ['평가 대상 의원', SC.length + '명', '2026.7 개원 의회'],
-    ['공식 기록 근거', DATA.acts.length + '건', '원문 대조 완료 ' + verified + '건'],
+    ['공식 기록 근거', DATA.acts.length.toLocaleString('ko-KR') + '건', '전 건 의회 공식 출처·원문 링크'],
     ['데이터 충족률', covRange(), '의회별로 다름']
   ].map(([l, v, s]) => '<div class="card kpi"><div class="l">' + l + '</div><div class="v">' + v + '</div><div class="s">' + s + '</div></div>').join('');
   const sel = homeRegion;
