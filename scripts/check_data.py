@@ -181,6 +181,28 @@ def check_attend_sources(root, data, by_id, council_of):
         errors.append(f"{council_of(code)}: 출석 자료 링크가 비었거나 출처와 다른 곳을 가리킵니다({count}명).")
 
 
+def check_unconfirmed_bills(root, details):
+    """대표발의자를 확인 중이라 점수에서 빼는 의안(UNCONF)의 활동 번호가 그대로인지 점검한다."""
+    try:
+        html = (root / "app.html").read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError):
+        return
+    found = re.search(r"const UNCONF = \{(.*?)\};", html)
+    if not found:
+        return
+    rows = {}
+    for content in details.values():
+        if isinstance(content, dict):
+            rows.update(content)
+    for aid, bill in re.findall(r"(\w+):'(\d+)'", found.group(1)):
+        row = rows.get(aid)
+        if not isinstance(row, list) or len(row) != DETAIL_LEN or str(row[2]) != bill:
+            errors.append(
+                f"app.html: 점수에서 빼는 의안 {bill}번의 활동 번호가 '{aid}'가 아닙니다. "
+                "자료를 추가하며 번호가 바뀌었는지 확인하고 UNCONF를 고쳐 주세요."
+            )
+
+
 def check_activities(data, members, who):
     """활동 목록(A)이 가리키는 의원과 활동 종류를 점검하고, 활동별 의원을 돌려준다."""
     owners = {}
@@ -247,6 +269,8 @@ def check(root):
         details[name] = load(root, name)
     if not details:
         errors.append("acts: 활동 상세 파일이 하나도 없습니다.")
+
+    check_unconfirmed_bills(root, details)
 
     data = load(root, "data.json")
     if data is None:
