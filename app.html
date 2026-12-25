@@ -53,9 +53,9 @@ body{background:light-dark(linear-gradient(160deg,#f4f1ff 0%,#fff3f7 55%,#fff9ec
 .pi-0{background:#fff3a8}.pi-1{background:#cdeffd}.pi-2{background:#ffd6e0}.pi-3{background:#d7f5d0}.pi-4{background:#ffe2c2}.pi-5{background:#e6dcff}.pi-6{background:#ffcfcf}.pi-7{background:#c9f2ea}.pi-8{background:#fde7f6}.pi-9{background:#e3f1a8}.pi-10{background:#d6e4ff}.pi-11{background:#ffe9a8}.pi-12{background:#f4d9c6}.pi-13{background:#d1f0ff}.pi-14{background:#f0e0ff}.pi-15{background:#c8f7c5}
 .backbar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
 .backbar.bottom{margin:22px 0 0;padding-top:16px;border-top:1px solid var(--line)}
-.bb-btn{display:inline-flex;align-items:center;gap:4px;padding:10px 16px;border-radius:999px;border:2px solid var(--navy,#2f3a8f);background:#fff;color:var(--navy,#2f3a8f);font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;font-family:inherit}
-.bb-btn:hover{background:var(--navy,#2f3a8f);color:#fff}
-.bb-btn[data-back]{background:var(--navy,#2f3a8f);color:#fff}
+.bb-btn{display:inline-flex;align-items:center;gap:4px;padding:10px 16px;border-radius:999px;border:2px solid var(--navy,#2f3a8f);background:var(--card);color:var(--navy,#2f3a8f);font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;font-family:inherit}
+.bb-btn:hover{background:var(--navy,#2f3a8f);color:light-dark(#fff,#0e141d)}
+.bb-btn[data-back]{background:var(--navy,#2f3a8f);color:light-dark(#fff,#0e141d)}
 </style>
 </head>
 <body>
@@ -255,7 +255,8 @@ td.n,.nw{white-space:nowrap}
   .cmpbar{position:sticky;bottom:12px;margin-top:14px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--navy);color:light-dark(#fff,#0e141d);border-radius:12px;padding:10px 14px}
   .cmpbar{background:linear-gradient(120deg,#3d7bff,#8b5cf6 55%,#ff4f8b)!important;color:#fff!important}.cmpbar[hidden]{display:none}.cmpbar .btn{background:light-dark(#fff,#0e141d);color:var(--navy);border:0}
   .pill{font-weight:800;color:var(--navy)}
-  @media(max-width:800px){.filters{grid-template-columns:1fr 1fr}.filters .q{grid-column:1/-1}}
+  .filters.f3{grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr))}
+  @media(max-width:800px){.filters,.filters.f3{grid-template-columns:1fr 1fr}.filters .q{grid-column:1/-1}}
   </style>
   <div class="filters">
     <input class="q" id="f-q" type="search" placeholder="의원 이름 검색" aria-label="의원 이름 검색">
@@ -282,7 +283,7 @@ td.n,.nw{white-space:nowrap}
   .big .v{font-size:clamp(26px,4vw,40px);font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;line-height:1.1}
   .big .l{font-size:13px;color:var(--muted)}
   .fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-  .catlist{display:grid;gap:6px;font-size:14px}.catlist div{display:grid;grid-template-columns:8em minmax(0,1fr) 5.5em;gap:8px;align-items:center}
+  .catlist{display:grid;gap:6px;font-size:14px}.catlist>div{display:grid;grid-template-columns:8em minmax(0,1fr) 5.5em;gap:8px;align-items:center}
   .catlist .track{height:10px;background:var(--navy-soft);border-radius:5px;overflow:hidden}.catlist .fill{height:100%;background:linear-gradient(90deg,#3d7bff,#ff4f8b)}
   .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
   .vs{font-size:12.5px;font-weight:700}.vs.ok{color:var(--ok)}.vs.link{color:var(--muted)}
@@ -313,7 +314,7 @@ td.n,.nw{white-space:nowrap}
   <h1 class="h1">조례 발의 현황</h1>
   <p class="lede">의원 대표발의 의안입니다. 새로 만드는 제정·전부개정과 문구를 고치는 일부개정·폐지를 나눠 셉니다. 공동발의와 가결·부결 여부는 아직 수집하지 않았습니다.</p>
   <div class="kpis" id="bill-kpis"></div>
-  <div class="filters" style="grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr))">
+  <div class="filters f3">
     <input class="q" id="b-q" type="search" placeholder="조례명 검색" aria-label="조례명 검색">
     <select id="b-council" aria-label="의회"></select>
     <select id="b-kind" aria-label="종류"><option value="">종류 전체</option><option value="bill_new">제정·전부개정</option><option value="bill_amend">일부개정·폐지</option><option value="bill_other">건의·결의 등</option></select>
@@ -526,6 +527,23 @@ td.n,.nw{white-space:nowrap}
 <p style="margin:10px 0 0;font-weight:700">기록은 투명하게, 평가는 공정하게.<br><span style="font-weight:400">시민의 알 권리를 위해 파란양말단이 함께합니다.</span></p>
 </div></footer>
 </main>
+
+<style>
+/* 휴대폰 화면 보정: 앞의 화면별 스타일보다 뒤에 있어야 한다 */
+@media(max-width:700px){
+ .nav{padding-right:28px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+}
+@media(max-width:600px){
+ .st{white-space:normal}
+ .podsel .preg{flex-wrap:wrap}.podsel .rtag{flex:none;white-space:nowrap}
+ .prest li{flex-wrap:wrap}.prest .ds{order:9;flex:0 0 100%;padding-left:42px;white-space:normal}.prest .sc,.prest .ch{margin-left:auto}
+ table.cmp th:first-child,table.cmp td:first-child{min-width:7em;position:sticky;left:0;z-index:1}table.cmp td:first-child{background:var(--card)}
+ table.cmp th.n{text-align:left}
+ #member-table input[type=checkbox]{width:28px!important;height:28px!important}
+ .fold>summary{min-height:40px}
+}
+@media(max-width:360px){.big .v{font-size:24px!important;white-space:nowrap}}
+</style>
 
 <script>
 {
@@ -795,7 +813,7 @@ const TOTW = Object.values(DEF_W).reduce((a, b) => a + b, 0); // 배점 합계 8
 const DEF_P = {bill_new:3, bill_amend:2, bill_repeal:1, question_oral:3, question_written:1, speech:1};
 const PT_LABEL = {bill_new:'조례 제정·전부개정', bill_amend:'조례 일부개정', bill_repeal:'조례 폐지', question_oral:'본회의 시정질문', question_written:'서면질문', speech:'5분 자유발언'};
 const TYPE_LABEL = {bill_new:'조례 제정·전부개정', bill_amend:'조례 일부개정', bill_repeal:'조례 폐지', bill_other:'건의·결의·절차 안건', question_oral:'시정질문(본회의)', question_written:'시정질문(서면)', speech:'5분 자유발언'};
-const SERIES = ['#13294b', '#c2410c', '#0f766e', '#7c3aed'];
+const SERIES = ['light-dark(#13294b,#8fb3ff)', 'light-dark(#c2410c,#fb923c)', 'light-dark(#0f766e,#2dd4bf)', 'light-dark(#7c3aed,#d0a8ff)'];
 
 const store = {get(k, d){ try { const v = localStorage.getItem('uion:' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
   set(k, v){ try { localStorage.setItem('uion:' + k, JSON.stringify(v)); return true; } catch (e) { return false; } }};
@@ -1327,7 +1345,7 @@ function renderPodium() {
     '</div></div>';
   document.getElementById('pod-title').textContent = cById(podCouncil).name + ' 의정활동 스타 BEST 5';
   const list = SC.filter((s) => s.c === podCouncil && s.rank != null).sort((a, b) => a.rank - b.rank || a.n.localeCompare(b.n, 'ko')).slice(0, 5);
-  document.getElementById('podium').innerHTML = list.map((s) => '<a class="pod' + (s.rank <= 3 ? ' r' + s.rank : '') + '" href="#' + hashId(s.id) + '"><div class="medal">' + s.rank + '</div><div class="nm">' + esc(s.n) + '</div><div class="mt">' + chip(s.p) + '<span>' + esc(s.d) + '</span></div>' + starHtml(s.stars) + '<div class="tot">' + fmt(s.score) + '<small>점</small></div><div class="br">조례 ' + (s.bill_new + s.bill_amend + s.bill_repeal) + ' · 질문 ' + (s.question_oral + s.question_written) + ' · 5분 ' + s.speech + '</div></a>').join('');
+  document.getElementById('podium').innerHTML = list.map((s) => '<a class="pod' + (s.rank <= 3 ? ' r' + s.rank : '') + '" href="#' + hashId(s.id) + '"><div class="medal">' + s.rank + '</div><div class="nm">' + esc(s.n) + '</div><div class="mt">' + chip(s.p) + '<span>' + esc(s.d) + '</span></div>' + starHtml(s.stars) + '<div class="tot">' + fmt(s.score) + '<small>점</small></div><div class="br">조례 ' + (s.bill_new + s.bill_amend + s.bill_repeal) + ' · 질문 ' + (s.question_oral + s.question_written) + ' · 5분\u00a0' + s.speech + '</div></a>').join('');
   const all = SC.filter((s) => s.c === podCouncil).sort((a, b) => (a.rank == null) - (b.rank == null) || a.rank - b.rank || a.n.localeCompare(b.n, 'ko'));
   const rest = all.filter((s) => s.rank != null && !list.includes(s)), chairs = all.filter((s) => s.rank == null);
   document.getElementById('pod-rest').innerHTML = (rest.length || chairs.length) ? '<details class="prest"><summary class="pr-sum">' + esc(cById(podCouncil).name) + ' 6위부터 전체 순위 보기 <small>(' + (rest.length + chairs.length) + '명)</small></summary><ol>' +
@@ -1462,7 +1480,7 @@ function renderCompare() {
   if (!list.length) { body.innerHTML = '<a class="btn pri" href="#members" style="text-decoration:none;display:inline-flex;align-items:center">의원 검색으로 가기</a>'; return; }
   const rows = [['같은 의회 순위', (s) => rankTxt(s)], ['환산점수', (s) => '<b>' + fmt(s.score) + '</b>'], ...CATS.map((c) => [c.n, (s) => s.cat[c.k] != null ? fmt(s.cat[c.k]) + ' / ' + W[c.k] : '<span class="na">미수집</span>']), ['조례 제정·전부개정', (s) => s.bill_new], ['조례 일부개정·폐지', (s) => s.bill_amend + s.bill_repeal], ['시정질문(본회의·서면)', (s) => s.question_oral + '·' + s.question_written], ['5분 자유발언', (s) => s.speech]];
   body.innerHTML = '<div class="grid g2"><div class="card"><div class="legend" style="margin:0 0 8px">' + list.map((s, i) => '<span><i style="background:' + SERIES[i] + ';border:0"></i>' + esc(s.n) + '</span>').join('') + '</div><div class="fig" role="img" aria-label="의원 비교 레이더"><svg id="c-radar"></svg></div></div>' +
-    '<div class="card"><div class="scroll"><table><thead><tr><th>항목</th>' + list.map((s, i) => '<th class="n" style="color:' + SERIES[i] + '"><a href="#' + hashId(s.id) + '" style="color:inherit">' + esc(s.n) + '</a></th>').join('') + '</tr></thead><tbody>' + rows.map(([l, f]) => '<tr><td>' + l + '</td>' + list.map((s) => '<td class="n">' + f(s) + '</td>').join('') + '</tr>').join('') + '<tr><td>소속</td>' + list.map((s) => '<td class="n">' + esc(s.council.name) + '<br>' + chip(s.p) + '</td>').join('') + '</tr></tbody></table></div></div></div>';
+    '<div class="card"><div class="scroll"><table class="cmp"><thead><tr><th>항목</th>' + list.map((s, i) => '<th class="n" style="color:' + SERIES[i] + '"><a href="#' + hashId(s.id) + '" style="color:inherit">' + esc(s.n) + '</a></th>').join('') + '</tr></thead><tbody>' + rows.map(([l, f]) => '<tr><td>' + l + '</td>' + list.map((s) => '<td class="n">' + f(s) + '</td>').join('') + '</tr>').join('') + '<tr><td>소속</td>' + list.map((s) => '<td class="n">' + esc(s.council.name) + '<br>' + chip(s.p) + '</td>').join('') + '</tr></tbody></table></div></div></div>';
   radar(document.getElementById('c-radar'), list);
 }
 
