@@ -53,9 +53,9 @@ body{background:light-dark(linear-gradient(160deg,#f4f1ff 0%,#fff3f7 55%,#fff9ec
 .pi-0{background:#fff3a8}.pi-1{background:#cdeffd}.pi-2{background:#ffd6e0}.pi-3{background:#d7f5d0}.pi-4{background:#ffe2c2}.pi-5{background:#e6dcff}.pi-6{background:#ffcfcf}.pi-7{background:#c9f2ea}.pi-8{background:#fde7f6}.pi-9{background:#e3f1a8}.pi-10{background:#d6e4ff}.pi-11{background:#ffe9a8}.pi-12{background:#f4d9c6}.pi-13{background:#d1f0ff}.pi-14{background:#f0e0ff}.pi-15{background:#c8f7c5}
 .backbar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
 .backbar.bottom{margin:22px 0 0;padding-top:16px;border-top:1px solid var(--line)}
-.bb-btn{display:inline-flex;align-items:center;gap:4px;padding:10px 16px;border-radius:999px;border:2px solid var(--navy,#2f3a8f);background:#fff;color:var(--navy,#2f3a8f);font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;font-family:inherit}
-.bb-btn:hover{background:var(--navy,#2f3a8f);color:#fff}
-.bb-btn[data-back]{background:var(--navy,#2f3a8f);color:#fff}
+.bb-btn{display:inline-flex;align-items:center;gap:4px;padding:10px 16px;border-radius:999px;border:2px solid var(--navy,#2f3a8f);background:var(--card);color:var(--navy,#2f3a8f);font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;font-family:inherit}
+.bb-btn:hover{background:var(--navy,#2f3a8f);color:light-dark(#fff,#0e141d)}
+.bb-btn[data-back]{background:var(--navy,#2f3a8f);color:light-dark(#fff,#0e141d)}
 </style>
 </head>
 <body>
@@ -255,7 +255,8 @@ td.n,.nw{white-space:nowrap}
   .cmpbar{position:sticky;bottom:12px;margin-top:14px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--navy);color:light-dark(#fff,#0e141d);border-radius:12px;padding:10px 14px}
   .cmpbar{background:linear-gradient(120deg,#3d7bff,#8b5cf6 55%,#ff4f8b)!important;color:#fff!important}.cmpbar[hidden]{display:none}.cmpbar .btn{background:light-dark(#fff,#0e141d);color:var(--navy);border:0}
   .pill{font-weight:800;color:var(--navy)}
-  @media(max-width:800px){.filters{grid-template-columns:1fr 1fr}.filters .q{grid-column:1/-1}}
+  .filters.f3{grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr))}
+  @media(max-width:800px){.filters,.filters.f3{grid-template-columns:1fr 1fr}.filters .q{grid-column:1/-1}}
   </style>
   <div class="filters">
     <input class="q" id="f-q" type="search" placeholder="의원 이름 검색" aria-label="의원 이름 검색">
@@ -282,7 +283,7 @@ td.n,.nw{white-space:nowrap}
   .big .v{font-size:clamp(26px,4vw,40px);font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;line-height:1.1}
   .big .l{font-size:13px;color:var(--muted)}
   .fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-  .catlist{display:grid;gap:6px;font-size:14px}.catlist div{display:grid;grid-template-columns:8em minmax(0,1fr) 5.5em;gap:8px;align-items:center}
+  .catlist{display:grid;gap:6px;font-size:14px}.catlist>div{display:grid;grid-template-columns:8em minmax(0,1fr) 5.5em;gap:8px;align-items:center}
   .catlist .track{height:10px;background:var(--navy-soft);border-radius:5px;overflow:hidden}.catlist .fill{height:100%;background:linear-gradient(90deg,#3d7bff,#ff4f8b)}
   .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
   .vs{font-size:12.5px;font-weight:700}.vs.ok{color:var(--ok)}.vs.link{color:var(--muted)}
@@ -313,7 +314,7 @@ td.n,.nw{white-space:nowrap}
   <h1 class="h1">조례 발의 현황</h1>
   <p class="lede">의원 대표발의 의안입니다. 새로 만드는 제정·전부개정과 문구를 고치는 일부개정·폐지를 나눠 셉니다. 공동발의와 가결·부결 여부는 아직 수집하지 않았습니다.</p>
   <div class="kpis" id="bill-kpis"></div>
-  <div class="filters" style="grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr))">
+  <div class="filters f3">
     <input class="q" id="b-q" type="search" placeholder="조례명 검색" aria-label="조례명 검색">
     <select id="b-council" aria-label="의회"></select>
     <select id="b-kind" aria-label="종류"><option value="">종류 전체</option><option value="bill_new">제정·전부개정</option><option value="bill_amend">일부개정·폐지</option><option value="bill_other">건의·결의 등</option></select>
@@ -527,6 +528,23 @@ td.n,.nw{white-space:nowrap}
 <p style="margin:10px 0 0;font-weight:700">기록은 투명하게, 평가는 공정하게.<br><span style="font-weight:400">시민의 알 권리를 위해 파란양말단이 함께합니다.</span></p>
 </div></footer>
 </main>
+
+<style>
+/* 휴대폰 화면 보정: 앞의 화면별 스타일보다 뒤에 있어야 한다 */
+@media(max-width:700px){
+ .nav{padding-right:28px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+}
+@media(max-width:600px){
+ .st{white-space:normal}
+ .podsel .preg{flex-wrap:wrap}.podsel .rtag{flex:none;white-space:nowrap}
+ .prest li{flex-wrap:wrap}.prest .ds{order:9;flex:0 0 100%;padding-left:42px;white-space:normal}.prest .sc,.prest .ch{margin-left:auto}
+ table.cmp th:first-child,table.cmp td:first-child{min-width:7em;position:sticky;left:0;z-index:1}table.cmp td:first-child{background:var(--card)}
+ table.cmp th.n{text-align:left}
+ #member-table input[type=checkbox]{width:28px!important;height:28px!important}
+ .fold>summary{min-height:40px}
+}
+@media(max-width:360px){.big .v{font-size:24px!important;white-space:nowrap}}
+</style>
 
 <script>
 {
@@ -796,7 +814,7 @@ const TOTW = Object.values(DEF_W).reduce((a, b) => a + b, 0); // 배점 합계 8
 const DEF_P = {bill_new:3, bill_amend:2, bill_repeal:1, question_oral:3, question_written:1, speech:1};
 const PT_LABEL = {bill_new:'조례 제정·전부개정', bill_amend:'조례 일부개정', bill_repeal:'조례 폐지', question_oral:'본회의 시정질문', question_written:'서면질문', speech:'5분 자유발언'};
 const TYPE_LABEL = {bill_new:'조례 제정·전부개정', bill_amend:'조례 일부개정', bill_repeal:'조례 폐지', bill_other:'건의·결의·절차 안건', question_oral:'시정질문(본회의)', question_written:'시정질문(서면)', speech:'5분 자유발언'};
-const SERIES = ['#13294b', '#c2410c', '#0f766e', '#7c3aed'];
+const SERIES = ['light-dark(#13294b,#8fb3ff)', 'light-dark(#c2410c,#fb923c)', 'light-dark(#0f766e,#2dd4bf)', 'light-dark(#7c3aed,#d0a8ff)'];
 
 const store = {get(k, d){ try { const v = localStorage.getItem('uion:' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
   set(k, v){ try { localStorage.setItem('uion:' + k, JSON.stringify(v)); return true; } catch (e) { return false; } }};
@@ -805,7 +823,7 @@ let P = Object.assign({}, DEF_P);
 let DATA = {members:[], acts:[]}, SC = [], byId = {}, cmp = store.get('cmp', []);
 
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const safeUrl = (u) => /^https:\/\//.test(String(u || '')) ? String(u) : '';
+const safeUrl = (u) => /^https?:\/\//.test(String(u || '')) ? String(u) : '';
 const cById = (id) => COUNCILS.find((c) => c.id === id);
 const chip = (p) => '<span class="chip ' + (p === '국민의힘' ? 'pp' : p === '더불어민주당' ? 'dp' : '') + '">' + esc(p) + '</span>';
 const fmt = (n, d = 1) => n == null ? '—' : Number(n).toFixed(d);
@@ -819,7 +837,7 @@ const starHtml0 = (n) => '<span class="stars" aria-label="별 ' + n + '개">' + 
 const rk = (r) => '<span class="rk' + (r <= 3 ? ' r' + r : '') + '">' + r + '</span>';
 // 경기 광주시의회(gjcouncil.go.kr, 경기도 광주시)와 광주광역시의회는 다른 의회다. id 접두어를 '경기광주'로 구분한다.
 const PFX = {'대구':'daegu', '경주':'gyeongju', '경기광주':'gjcouncil', '경기도':'ggc', '창원':'changwon', '수원':'suwon', '경남':'gyeongnam', '통영':'tongyeong', '서울':'seoul'}, PFX_R = {seoul:'서울', tongyeong:'통영', suwon:'수원', gyeongnam:'경남', daegu:'대구', gyeongju:'경주', gjcouncil:'경기광주', ggc:'경기도', changwon:'창원'};
-const hashId = (mid) => 'm-' + PFX[mid.split('-')[0]] + '-' + mid.split('-')[1];
+const hashId = (mid) => { const i = mid.indexOf('-'); return 'm-' + PFX[mid.slice(0, i)] + '-' + mid.slice(i + 1); }; // 의원 코드 안에 '-'가 있을 수 있음(예: 밀양)
 // 의장은 회의를 진행하는 직무상 시정질문·자유발언을 하지 않는 것이 관례라 순위에서 뺀다 (각 의회 누리집 확인, 2026-12-08)
 const CHAIRS = {'대구-1281':'의장', '경주-10150':'의장', '경기광주-08030':'의장', '경기도-9027':'의장', '창원-MBR0082':'의장', '수원-01001':'의장', '경남-박준':'의장', '통영-156':'의장', '서울-1285':'의장'};
 // GUA-START
@@ -1334,7 +1352,7 @@ function renderPodium() {
     '</div></div>';
   document.getElementById('pod-title').textContent = cById(podCouncil).name + ' 의정활동 스타 BEST 5';
   const list = SC.filter((s) => s.c === podCouncil && s.rank != null).sort((a, b) => a.rank - b.rank || a.n.localeCompare(b.n, 'ko')).slice(0, 5);
-  document.getElementById('podium').innerHTML = list.map((s) => '<a class="pod' + (s.rank <= 3 ? ' r' + s.rank : '') + '" href="#' + hashId(s.id) + '"><div class="medal">' + s.rank + '</div><div class="nm">' + esc(s.n) + '</div><div class="mt">' + chip(s.p) + '<span>' + esc(s.d) + '</span></div>' + starHtml(s.stars) + '<div class="tot">' + fmt(s.score) + '<small>점</small></div><div class="br">조례 ' + (s.bill_new + s.bill_amend) + ' · 질문 ' + (s.question_oral + s.question_written) + ' · 5분 ' + s.speech + '</div></a>').join('');
+  document.getElementById('podium').innerHTML = list.map((s) => '<a class="pod' + (s.rank <= 3 ? ' r' + s.rank : '') + '" href="#' + hashId(s.id) + '"><div class="medal">' + s.rank + '</div><div class="nm">' + esc(s.n) + '</div><div class="mt">' + chip(s.p) + '<span>' + esc(s.d) + '</span></div>' + starHtml(s.stars) + '<div class="tot">' + fmt(s.score) + '<small>점</small></div><div class="br">조례 ' + (s.bill_new + s.bill_amend + s.bill_repeal) + ' · 질문 ' + (s.question_oral + s.question_written) + ' · 5분\u00a0' + s.speech + '</div></a>').join('');
   const all = SC.filter((s) => s.c === podCouncil).sort((a, b) => (a.rank == null) - (b.rank == null) || a.rank - b.rank || a.n.localeCompare(b.n, 'ko'));
   const rest = all.filter((s) => s.rank != null && !list.includes(s)), chairs = all.filter((s) => s.rank == null);
   document.getElementById('pod-rest').innerHTML = (rest.length || chairs.length) ? '<details class="prest"><summary class="pr-sum">' + esc(cById(podCouncil).name) + ' 6위부터 전체 순위 보기 <small>(' + (rest.length + chairs.length) + '명)</small></summary><ol>' +
@@ -1346,6 +1364,18 @@ document.getElementById('tiles').addEventListener('click', () => { const d = doc
 document.getElementById('pod-seg').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || b.disabled) return; if (b.dataset.r) { const done = COUNCILS.filter((c) => c.status === 'done' && c.region === b.dataset.r); podCouncil = (done.find((c) => c.type === '광역') || done[0]).id; } else podCouncil = b.dataset.c; renderPodium(); });
 let homeRegion = '';
 document.getElementById('tiles').addEventListener('click', (e) => { const b = e.target.closest('.tile'); if (!b) return; homeRegion = homeRegion === b.dataset.r ? '' : b.dataset.r; renderHome(); });
+
+// ---------- 긴 목록 ----------
+// 수천 줄을 한꺼번에 그리면 휴대폰에서 검색이 버벅이므로 200줄씩 그린다.
+const ROWS_STEP = 200;
+function fillRows(tableId, list, rowHtml, emptyHtml) {
+  const tb = document.querySelector('#' + tableId + ' tbody'), box = tb.closest('.scroll');
+  let n = 0, more = document.getElementById(tableId + '-more');
+  if (!more) { more = document.createElement('button'); more.type = 'button'; more.className = 'btn'; more.id = tableId + '-more'; more.style.cssText = 'display:block;margin:12px auto'; box.after(more); }
+  const add = () => { tb.insertAdjacentHTML('beforeend', list.slice(n, n + ROWS_STEP).map(rowHtml).join('')); n = Math.min(list.length, n + ROWS_STEP); more.style.display = n < list.length ? 'block' : 'none'; more.textContent = '더 보기 (' + n.toLocaleString('ko-KR') + ' / ' + list.length.toLocaleString('ko-KR') + ')'; };
+  tb.innerHTML = list.length ? '' : emptyHtml;
+  more.onclick = add; add();
+}
 
 // ---------- 의원 검색 ----------
 function councilOpts(r) {
@@ -1368,8 +1398,8 @@ function renderMembers() {
   const q = document.getElementById('f-q').value.trim(), fr = document.getElementById('f-region').value, fc = document.getElementById('f-council').value, ft = document.getElementById('f-type').value, fp = document.getElementById('f-party').value, so = document.getElementById('f-sort').value;
   let list = SC.filter((s) => (!q || s.n.includes(q)) && (!fr || s.council.region === fr) && (!fc || s.c === fc) && (!ft || s.council.type === ft) && (!fp || s.p === fp));
   const key = {score:(s) => -s.score, legis:(s) => -(s.bill_new + s.bill_amend + s.bill_repeal), policy:(s) => -(s.question_oral + s.question_written + s.speech), name:() => 0};
-  list.sort((a, b) => (key[so](a) - key[so](b)) || (so === 'score' ? 0 : -(a.score - b.score)) || a.n.localeCompare(b.n, 'ko'));
-  document.querySelector('#member-table tbody').innerHTML = list.map((s) => '<tr><td data-l="비교"><input type="checkbox" aria-label="' + esc(s.n) + ' 비교에 추가" data-cmp="' + esc(s.id) + '"' + (cmp.includes(s.id) ? ' checked' : '') + ' style="width:22px;height:22px"></td><td data-l="순위" class="nw">' + (s.rank == null ? '<span class="sub" style="font-size:12.5px">의장<br>순위 제외</span>' : rk(s.rank) + ' <span class="sub" style="font-size:12px">/' + s.of + '</span>') + '</td><td data-l="의원"><a href="#' + hashId(s.id) + '"><b>' + esc(s.n) + '</b></a><br><span class="sub" style="font-size:12.5px">' + esc(s.d) + '</span></td><td data-l="의회">' + esc(s.council.name) + thinTag(s.c) + '</td><td data-l="정당">' + chip(s.p) + '</td><td data-l="별점">' + starHtml(s.stars) + '</td><td data-l="환산점수" class="n"><span class="pill">' + fmt(s.score) + '</span></td><td data-l="조례 제정" class="n">' + s.bill_new + '</td><td data-l="조례 개정" class="n">' + s.bill_amend + '</td><td data-l="시정질문" class="n">' + (s.question_oral + s.question_written) + '</td><td data-l="5분발언" class="n">' + s.speech + '</td><td data-l="충족률" class="n">' + Math.round(s.cov) + '%</td></tr>').join('') || '<tr><td colspan="12">조건에 맞는 의원이 없습니다.</td></tr>';
+  list.sort((a, b) => (key[so](a) - key[so](b)) || (so === 'score' || so === 'name' ? 0 : -(a.score - b.score)) || a.n.localeCompare(b.n, 'ko'));
+  fillRows('member-table', list, (s) => '<tr><td data-l="비교"><input type="checkbox" aria-label="' + esc(s.n) + ' 비교에 추가" data-cmp="' + esc(s.id) + '"' + (cmp.includes(s.id) ? ' checked' : '') + ' style="width:22px;height:22px"></td><td data-l="순위" class="nw">' + (s.rank == null ? '<span class="sub" style="font-size:12.5px">의장<br>순위 제외</span>' : rk(s.rank) + ' <span class="sub" style="font-size:12px">/' + s.of + '</span>') + '</td><td data-l="의원"><a href="#' + hashId(s.id) + '"><b>' + esc(s.n) + '</b></a><br><span class="sub" style="font-size:12.5px">' + esc(s.d) + '</span></td><td data-l="의회">' + esc(s.council.name) + thinTag(s.c) + '</td><td data-l="정당">' + chip(s.p) + '</td><td data-l="별점">' + starHtml(s.stars) + '</td><td data-l="환산점수" class="n"><span class="pill">' + fmt(s.score) + '</span></td><td data-l="조례 제정" class="n">' + s.bill_new + '</td><td data-l="조례 개정" class="n">' + s.bill_amend + '</td><td data-l="시정질문" class="n">' + (s.question_oral + s.question_written) + '</td><td data-l="5분발언" class="n">' + s.speech + '</td><td data-l="충족률" class="n">' + Math.round(s.cov) + '%</td></tr>', '<tr><td colspan="12">조건에 맞는 의원이 없습니다.</td></tr>');
   document.getElementById('member-count').textContent = list.length + '명 · 순위는 같은 의회 안 순위';
   renderCmpBar();
 }
@@ -1430,12 +1460,12 @@ function renderMember(mid) {
   const catRows = CATS.map((c) => '<div><span>' + c.n + '</span>' + (s.cat[c.k] != null ? '<div class="track"><div class="fill" style="width:' + (W[c.k] ? s.cat[c.k] / W[c.k] * 100 : 0) + '%"></div></div><span style="text-align:right;font-variant-numeric:tabular-nums">' + fmt(s.cat[c.k]) + ' / ' + W[c.k] + '</span>' : '<span class="na">미수집 (점수 계산에서 제외)</span><span class="na" style="text-align:right">— / ' + W[c.k] + '</span>') + '</div>').join('');
   body.innerHTML = '<div class="card"><div class="ph"><div class="avatar" aria-hidden="true">' + esc(s.n.slice(0, 1)) + '</div><div><h1 class="h1" style="margin:0">' + esc(s.n) + '</h1><div>' + esc(s.council.name) + ' · ' + esc(s.d) + ' ' + chip(s.p) + '</div>' + (isThin(s.c) ? '<div class="sub" style="margin:4px 0 0;color:#b45309">⚠ 이 의회는 공식 누리집에 공개된 의정활동 자료가 부족해, 점수가 일부 항목만으로 산출되었습니다. 실제 활동보다 낮게 나올 수 있습니다.</div>' : '') + '<div class="sub" style="margin:2px 0 0">평가기간 2026.07 ~ ' + esc(s.council.collected) + ' (수집일 기준)</div></div></div>' +
     '<div class="prof"><div><div class="big"><div><div class="l">환산점수</div><div class="v" style="color:var(--pink)">' + fmt(s.score) + '</div><div class="l">' + starHtml(s.stars) + '</div></div><div><div class="l">같은 의회 순위</div><div class="v">' + (s.rank == null ? '—' : s.rank + '위') + '</div><div class="l">' + (s.rank == null ? '의장은 순위 제외' : s.of + '명 중') + '</div></div><div><div class="l">데이터 충족률</div><div class="v">' + Math.round(s.cov) + '%</div><div class="l">' + CATS.length + '개 중 ' + nHave + '개 항목</div></div></div>' +
-    '<div class="big"><div><div class="l">조례 대표발의</div><div class="v" style="font-size:28px">' + (s.bill_new + s.bill_amend) + '건</div><div class="l">제정 ' + s.bill_new + ' · 개정 ' + s.bill_amend + '</div></div><div><div class="l">시정질문</div><div class="v" style="font-size:28px">' + (s.question_oral + s.question_written) + '건</div><div class="l">본회의 ' + s.question_oral + ' · 서면 ' + s.question_written + '</div></div><div><div class="l">출석률</div>' + (s.att ? '<div class="v" style="font-size:28px">' + Math.round(s.att.present / s.att.days * 100) + '%</div><div class="l">' + s.att.present + '/' + s.att.days + '일' + (safeUrl(s.att.u) ? ' · <a href="' + esc(safeUrl(s.att.u)) + '" target="_blank" rel="noopener">' + (ATT_FOI[s.c] || ATT_FOI_PUB[s.c] ? '의회 누리집' : '원문') + '</a>' : '') + '</div>' : '<div class="v na" style="font-size:28px">미수집</div><div class="l">5분발언 ' + s.speech + '건</div>') + '</div></div>' +
+    '<div class="big"><div><div class="l">조례 대표발의</div><div class="v" style="font-size:28px">' + (s.bill_new + s.bill_amend + s.bill_repeal) + '건</div><div class="l">제정 ' + s.bill_new + ' · 개정 ' + s.bill_amend + (s.bill_repeal ? ' · 폐지 ' + s.bill_repeal : '') + '</div></div><div><div class="l">시정질문</div><div class="v" style="font-size:28px">' + (s.question_oral + s.question_written) + '건</div><div class="l">본회의 ' + s.question_oral + ' · 서면 ' + s.question_written + '</div></div><div><div class="l">출석률</div>' + (s.att ? '<div class="v" style="font-size:28px">' + Math.round(s.att.present / s.att.days * 100) + '%</div><div class="l">' + s.att.present + '/' + s.att.days + '일' + (safeUrl(s.att.u) ? ' · <a href="' + esc(safeUrl(s.att.u)) + '" target="_blank" rel="noopener">' + (ATT_FOI[s.c] || ATT_FOI_PUB[s.c] ? '의회 누리집' : '원문') + '</a>' : '') + '</div>' : '<div class="v na" style="font-size:28px">미수집</div><div class="l">5분발언 ' + s.speech + '건</div>') + '</div></div>' +
     (s.att ? '<p class="sub" style="margin:8px 0 0">출석 자료: ' + attSrc(s.c) + (s.att.period ? ' · ' + esc(s.att.period) : '') + '</p>' : '') +
     '<h2 class="h2" style="margin-top:14px">항목별 점수</h2><div class="catlist">' + catRows + '</div>' +
     '<div class="actions"><button class="btn" type="button" id="d-cmp">' + (cmp.includes(mid) ? '비교에서 빼기' : '비교에 추가') + '</button><button class="btn" type="button" id="d-rep">리포트 저장</button><a class="btn" href="#report" id="d-err" style="text-decoration:none;display:inline-flex;align-items:center">이 의원 오류 신고</a>' + (safeUrl(s.u) ? '<a class="btn" href="' + esc(safeUrl(s.u)) + '" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">' + (SC.filter((x) => x.c === s.c && x.u === s.u).length > 2 ? '의회 의원 소개 (목록)' : '의회 공식 프로필') + '</a>' : '') + '</div><p class="sub" id="d-msg"></p></div>' +
     '<div><h2 class="h2">5개 항목 레이더</h2><p class="sub">점선 축은 미수집 항목입니다. 0점이 아니라 비어 있는 것이라, 수집된 축만 이어집니다.</p><div class="fig" role="img" aria-label="' + esc(s.n) + ' 항목별 점수 레이더"><svg id="d-radar"></svg></div></div></div></div>' +
-    commHtml(mid) + '<div class="card" style="margin-top:16px"><h2 class="h2">근거 ' + acts.length + '건</h2><p class="sub">제목을 누르면 의회 공식 페이지가 열립니다.</p><div class="scroll"><table class="stack"><thead><tr><th>번호</th><th>활동일</th><th>항목</th><th>내용</th><th>회기·의안</th><th>수집일</th><th>검증</th></tr></thead><tbody>' +
+    commHtml(mid) + '<div class="card" style="margin-top:16px"><h2 class="h2">근거 ' + acts.length + '건</h2><p class="sub">제목을 누르면 의회 공식 페이지가 열립니다.</p>' + (ACT_FAIL[s.c] ? LOAD_ERR : '') + '<div class="scroll"><table class="stack"><thead><tr><th>번호</th><th>활동일</th><th>항목</th><th>내용</th><th>회기·의안</th><th>수집일</th><th>검증</th></tr></thead><tbody>' +
     (acts.map((a) => '<tr><td data-l="번호" class="nw">' + esc(a.id) + '</td><td data-l="활동일" class="nw">' + esc(a.d) + '</td><td data-l="항목">' + esc(TYPE_LABEL[a.t]) + '</td><td data-l="내용">' + (safeUrl(a.u) ? '<a href="' + esc(safeUrl(a.u)) + '" target="_blank" rel="noopener">' + esc(a.ti) + '</a>' : esc(a.ti)) + '</td><td data-l="회기·의안">' + esc(a.b ? '의안 제' + a.b + '호' : a.s) + '</td><td data-l="수집일" class="nw">' + esc(a.c) + '</td><td data-l="검증"><span class="vs ' + (vLabel(a) === '원문 대조 완료' ? 'ok' : vLabel(a) === '대표발의자 확인 중' ? 'warn' : 'link') + '">' + esc(vLabel(a)) + '</span></td></tr>').join('') || '<tr><td colspan="7">제10대 기간 중 수집된 근거가 없습니다.</td></tr>') + '</tbody></table></div></div>';
   radar(document.getElementById('d-radar'), [s]);
   document.getElementById('d-cmp').addEventListener('click', () => { if (cmp.includes(mid)) cmp = cmp.filter((x) => x !== mid); else if (cmp.length < 4) cmp.push(mid); store.set('cmp', cmp); renderMember(mid); });
@@ -1456,9 +1486,9 @@ function renderCompare() {
   const list = cmp.map((id) => byId[id]).filter(Boolean), body = document.getElementById('cmp-body');
   document.getElementById('cmp-lede').textContent = list.length ? list.length + '명을 비교합니다. 다른 의회 의원끼리는 의회 안 정규화 점수라 참고용으로만 보세요.' : '의원 검색 화면에서 비교할 의원을 최대 4명 체크하세요.';
   if (!list.length) { body.innerHTML = '<a class="btn pri" href="#members" style="text-decoration:none;display:inline-flex;align-items:center">의원 검색으로 가기</a>'; return; }
-  const rows = [['같은 의회 순위', (s) => rankTxt(s)], ['환산점수', (s) => '<b>' + fmt(s.score) + '</b>'], ...CATS.map((c) => [c.n, (s) => s.cat[c.k] != null ? fmt(s.cat[c.k]) + ' / ' + W[c.k] : '<span class="na">미수집</span>']), ['조례 제정·전부개정', (s) => s.bill_new], ['조례 일부개정·폐지', (s) => s.bill_amend], ['시정질문(본회의·서면)', (s) => s.question_oral + '·' + s.question_written], ['5분 자유발언', (s) => s.speech]];
+  const rows = [['같은 의회 순위', (s) => rankTxt(s)], ['환산점수', (s) => '<b>' + fmt(s.score) + '</b>'], ...CATS.map((c) => [c.n, (s) => s.cat[c.k] != null ? fmt(s.cat[c.k]) + ' / ' + W[c.k] : '<span class="na">미수집</span>']), ['조례 제정·전부개정', (s) => s.bill_new], ['조례 일부개정·폐지', (s) => s.bill_amend + s.bill_repeal], ['시정질문(본회의·서면)', (s) => s.question_oral + '·' + s.question_written], ['5분 자유발언', (s) => s.speech]];
   body.innerHTML = '<div class="grid g2"><div class="card"><div class="legend" style="margin:0 0 8px">' + list.map((s, i) => '<span><i style="background:' + SERIES[i] + ';border:0"></i>' + esc(s.n) + '</span>').join('') + '</div><div class="fig" role="img" aria-label="의원 비교 레이더"><svg id="c-radar"></svg></div></div>' +
-    '<div class="card"><div class="scroll"><table><thead><tr><th>항목</th>' + list.map((s, i) => '<th class="n" style="color:' + SERIES[i] + '"><a href="#' + hashId(s.id) + '" style="color:inherit">' + esc(s.n) + '</a></th>').join('') + '</tr></thead><tbody>' + rows.map(([l, f]) => '<tr><td>' + l + '</td>' + list.map((s) => '<td class="n">' + f(s) + '</td>').join('') + '</tr>').join('') + '<tr><td>소속</td>' + list.map((s) => '<td class="n">' + esc(s.council.name) + '<br>' + chip(s.p) + '</td>').join('') + '</tr></tbody></table></div></div></div>';
+    '<div class="card"><div class="scroll"><table class="cmp"><thead><tr><th>항목</th>' + list.map((s, i) => '<th class="n" style="color:' + SERIES[i] + '"><a href="#' + hashId(s.id) + '" style="color:inherit">' + esc(s.n) + '</a></th>').join('') + '</tr></thead><tbody>' + rows.map(([l, f]) => '<tr><td>' + l + '</td>' + list.map((s) => '<td class="n">' + f(s) + '</td>').join('') + '</tr>').join('') + '<tr><td>소속</td>' + list.map((s) => '<td class="n">' + esc(s.council.name) + '<br>' + chip(s.p) + '</td>').join('') + '</tr></tbody></table></div></div></div>';
   radar(document.getElementById('c-radar'), list);
 }
 
@@ -1468,18 +1498,19 @@ function renderBills() {
   const k = (t) => bills.filter((a) => a.t === t).length;
   document.getElementById('bill-kpis').innerHTML = [['대표발의 의안', bills.length + '건', '수집 완료 의회 ' + doneIds().length + '곳'], ['제정·전부개정', k('bill_new') + '건', '새 조례'], ['일부개정·폐지', k('bill_amend') + '건', '기존 조례 수정'], ['건의·결의 등', k('bill_other') + '건', '점수에는 미반영']].map(([l, v, s]) => '<div class="card kpi"><div class="l">' + l + '</div><div class="v">' + v + '</div><div class="s">' + s + '</div></div>').join('');
   const q = document.getElementById('b-q').value.trim(), fc = document.getElementById('b-council').value, fk = document.getElementById('b-kind').value;
-  const list = bills.filter((a) => (!q || a.ti.includes(q)) && (!fc || byId[a.m].c === fc) && (!fk || a.t === fk)).sort((a, b) => b.d.localeCompare(a.d));
-  document.querySelector('#bill-table tbody').innerHTML = list.map((a) => { const s = byId[a.m]; return '<tr><td data-l="발의일" class="nw">' + esc(a.d) + '</td><td data-l="의안">' + (safeUrl(a.u) ? '<a href="' + esc(safeUrl(a.u)) + '" target="_blank" rel="noopener">' + esc(a.ti) + '</a>' : esc(a.ti)) + (a.b ? '<br><span class="sub" style="font-size:12.5px">의안 제' + esc(a.b) + '호</span>' : '') + '</td><td data-l="대표발의"><a href="#' + hashId(s.id) + '">' + esc(s.n) + '</a> ' + chip(s.p) + '</td><td data-l="의회">' + esc(s.council.name) + '</td><td data-l="종류">' + esc(TYPE_LABEL[a.t]) + '</td></tr>'; }).join('') || '<tr><td colspan="5">조건에 맞는 의안이 없습니다.</td></tr>';
+  const list = ACT_FAIL._bills ? [] : bills.filter((a) => (!q || a.ti.includes(q)) && (!fc || byId[a.m].c === fc) && (!fk || a.t === fk)).sort((a, b) => b.d.localeCompare(a.d));
+  fillRows('bill-table', list, (a) => { const s = byId[a.m]; return '<tr><td data-l="발의일" class="nw">' + esc(a.d) + '</td><td data-l="의안">' + (safeUrl(a.u) ? '<a href="' + esc(safeUrl(a.u)) + '" target="_blank" rel="noopener">' + esc(a.ti) + '</a>' : esc(a.ti)) + (a.b ? '<br><span class="sub" style="font-size:12.5px">의안 제' + esc(a.b) + '호</span>' : '') + '</td><td data-l="대표발의"><a href="#' + hashId(s.id) + '">' + esc(s.n) + '</a> ' + chip(s.p) + '</td><td data-l="의회">' + esc(s.council.name) + '</td><td data-l="종류">' + esc(TYPE_LABEL[a.t]) + '</td></tr>'; }, '<tr><td colspan="5">' + (ACT_FAIL._bills ? LOAD_ERR : '조건에 맞는 의안이 없습니다.') + '</td></tr>');
 }
 ['b-q', 'b-council', 'b-kind'].forEach((id) => document.getElementById(id).addEventListener(id === 'b-q' ? 'input' : 'change', renderBills));
 
 function fillReportMembers(keep) {
   const sel = document.getElementById('r-member'), cur = keep || sel.value, cid = document.getElementById('r-council').value, q = document.getElementById('r-q').value.replace(/\s+/g, '');
   let L = SC.filter((s) => (!cid || s.c === cid) && (!q || s.n.replace(/\s+/g, '').includes(q)));
-  const pin = cur && !L.some((s) => s.id === cur) ? SC.find((s) => s.id === cur) : null; if (pin) L = [pin].concat(L);
+  const pin = keep && !L.some((s) => s.id === cur) ? SC.find((s) => s.id === cur) : null; if (pin) L = [pin].concat(L);
   L = L.slice().sort((a, b) => a.n.localeCompare(b.n, 'ko'));
-  sel.innerHTML = L.length ? L.map((s) => '<option value="' + esc(s.id) + '">' + esc(s.n) + ' · ' + esc(s.council.name) + (s.d ? ' · ' + esc(s.d) : '') + (s.p ? ' · ' + esc(s.p) : '') + '</option>').join('') : '<option value="">맞는 의원이 없습니다</option>';
-  if (cur && L.some((s) => s.id === cur)) sel.value = cur;
+  const has = cur && L.some((s) => s.id === cur);
+  sel.innerHTML = L.length ? (has || L.length === 1 ? '' : '<option value="">의원을 골라 주세요</option>') + L.map((s) => '<option value="' + esc(s.id) + '">' + esc(s.n) + ' · ' + esc(s.council.name) + (s.d ? ' · ' + esc(s.d) : '') + (s.p ? ' · ' + esc(s.p) : '') + '</option>').join('') : '<option value="">맞는 의원이 없습니다</option>';
+  if (has) sel.value = cur;
   document.getElementById('r-cnt').textContent = L.length ? '(' + L.length + '명)' : '';
 }
 document.getElementById('r-council').addEventListener('change', () => fillReportMembers());
@@ -1598,7 +1629,7 @@ document.getElementById('r-copyt').addEventListener('click', () => copyText(docu
 document.getElementById('report-form').addEventListener('submit', (e) => {
   e.preventDefault();
   const f = new FormData(e.target), url = String(f.get('url') || '').trim();
-  if (url && !safeUrl(url)) { document.getElementById('r-msg').textContent = '원문 링크는 https:// 로 시작해야 합니다.'; return; }
+  if (url && !safeUrl(url)) { document.getElementById('r-msg').textContent = '원문 링크는 https:// 또는 http:// 로 시작해야 합니다.'; return; }
   const now = new Date(), at = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0') + ' ' + String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
   const r0 = {at, member:f.get('member'), kind:f.get('kind'), eid:String(f.get('eid') || '').trim(), body:String(f.get('body') || '').trim(), url, contact:String(f.get('contact') || '').trim()};
   const r = r0, who = byId[r.member] ? byId[r.member].n + ' (' + byId[r.member].council.name + ')' : r.member;
@@ -1712,26 +1743,27 @@ if (!BOARD_LIVE) {
 const VIEWS = ['home', 'members', 'member', 'compare', 'bills', 'method', 'admin', 'report', 'cheer'];
 const DATA_BASE = 'https://ache0228.github.io/theblue/'; // 외부 데이터 저장소 주소(예: https://아이디.github.io/bluesocks-data/). 비어 있거나 실패하면 이 사이트의 파일을 씀
 async function getJ(path) { if (DATA_BASE) { try { const r = await fetch(DATA_BASE + path, {cache:'no-cache'}); if (r.ok) return await r.json(); } catch (e) {} } return (await fetch(path)).json(); }
-let ACT_ID = new Map(), ACT_ALL = false; const ACT_LOADED = {};
+let ACT_ID = new Map(), ACT_ALL = false; const ACT_LOADED = {}, ACT_FAIL = {}; // ACT_FAIL: 내려받기에 실패한 파일(다시 들어오면 재시도)
+const LOAD_ERR = '<p class="sub" role="alert" style="color:var(--bad);font-weight:700">자료를 불러오지 못했습니다. 인터넷 연결을 확인하고 새로고침해 주세요.</p>';
 function fillDet(map) { Object.entries(map).forEach(([id, r]) => { const a = ACT_ID.get(id); if (!a) return; a.s = r[0]; a.ti = r[1]; a.b = r[2]; a.u = (r[3] >= 0 ? DATA.U[r[3]] : '') + r[4]; a.v = DATA.V[r[5]] || ''; a.c = r[6]; }); }
-async function ensureActs(cids) { if (ACT_ALL) return; await Promise.all(cids.filter((c) => !ACT_LOADED[c]).map(async (c) => { try { fillDet(await getJ('acts/' + c + '.json')); ACT_LOADED[c] = 1; } catch (e) { ACT_LOADED[c] = 1; } })); }
-async function ensureBills() { if (ACT_ALL || ACT_LOADED._bills) return; try { fillDet(await getJ('acts/_bills.json')); } catch (e) {} ACT_LOADED._bills = 1; }
+async function ensureActs(cids) { if (ACT_ALL) return; await Promise.all(cids.filter((c) => !ACT_LOADED[c]).map(async (c) => { try { fillDet(await getJ('acts/' + c + '.json')); ACT_LOADED[c] = 1; delete ACT_FAIL[c]; } catch (e) { ACT_FAIL[c] = 1; } })); }
+async function ensureBills() { if (ACT_ALL || ACT_LOADED._bills) return; try { fillDet(await getJ('acts/_bills.json')); ACT_LOADED._bills = 1; delete ACT_FAIL._bills; } catch (e) { ACT_FAIL._bills = 1; } }
 const isThin = (c) => (COVER[c] || []).length <= 1;
 const thinTag = (c) => isThin(c) ? '<br><span class="sub" style="font-size:11.5px;color:#b45309">공개 자료 부족</span>' : '';
-function route() {
+function route(tried) { // tried: 방금 내려받기를 시도한 파일(실패해도 한 번만 시도하고 안내를 보인다)
   let h = (location.hash || '#home').slice(1);
   try { h = decodeURIComponent(h); } catch (e) {}
   let v = VIEWS.includes(h) ? h : h.startsWith('m-') ? 'member' : 'home';
   if (v === 'admin') v = 'home'; // 공개 사이트에서는 관리자 화면을 열지 않음(배점 변경은 운영자만 원본에서)
   VIEWS.forEach((x) => { document.getElementById('v-' + x).hidden = x !== v; });
   if (v === 'cheer') loadBoard();
-  document.querySelectorAll('#nav a').forEach((a) => { a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + (v === 'member' ? 'members' : v)); if (a.hasAttribute('aria-current')) { a.setAttribute('aria-current', 'page'); try { const nv = a.parentElement; if (nv && nv.scrollWidth > nv.clientWidth) nv.scrollTo({left: a.offsetLeft - (nv.clientWidth - a.offsetWidth) / 2, behavior:'smooth'}); } catch (e) {} } });
+  document.querySelectorAll('#nav a').forEach((a) => { a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + (v === 'member' ? 'members' : v)); if (a.hasAttribute('aria-current')) { a.setAttribute('aria-current', 'page'); try { const nv = a.parentElement; if (nv && nv.scrollWidth > nv.clientWidth) nv.scrollTo({left: a.offsetLeft - nv.offsetLeft - (nv.clientWidth - a.offsetWidth) / 2, behavior:'smooth'}); } catch (e) {} } });
   if (!DATA.members.length) return;
-  if (v === 'member' && !ACT_ALL) { const c0 = h.split('-')[1]; if (!ACT_LOADED[c0]) { document.getElementById('member-body').innerHTML = '<p class="sub">의정활동 기록을 불러오는 중입니다…</p>'; ensureActs([c0]).then(route); return; } }
-  if (v === 'bills' && !ACT_ALL && !ACT_LOADED._bills) { ensureBills().then(route); return; }
+  if (v === 'member' && !ACT_ALL) { const c0 = h.split('-')[1]; if (!ACT_LOADED[c0] && tried !== c0) { document.getElementById('member-body').innerHTML = '<p class="sub">의정활동 기록을 불러오는 중입니다…</p>'; ensureActs([c0]).then(() => route(c0)); return; } }
+  if (v === 'bills' && !ACT_ALL && !ACT_LOADED._bills && tried !== '_bills') { ensureBills().then(() => route('_bills')); return; }
   if (v === 'home') renderHome();
   if (v === 'members') renderMembers();
-  if (v === 'member') { const [, c, code] = h.split('-'); renderMember(PFX_R[c] + '-' + code); }
+  if (v === 'member') { const [, c, ...code] = h.split('-'); renderMember(PFX_R[c] + '-' + code.join('-')); }
   if (v === 'compare') renderCompare();
   if (v === 'bills') renderBills();
   if (v === 'method') renderMethod();
@@ -1754,8 +1786,8 @@ const showUpd = (u) => { const el = document.getElementById('upd'); if (!el || !
   const it = u.items; el.innerHTML = '<b>최근 업데이트 ' + esc(f(it[0].d)) + '</b> · ' + esc(it[0].s || it[0].t) + ' <a href="#" id="upd-more" style="color:inherit;text-decoration:underline;white-space:nowrap">자세히</a><ul id="upd-list" style="display:none;margin:6px 0 0;padding-left:18px;line-height:1.6">' + it.map((x) => '<li><b>' + esc(f(x.d)) + '</b> ' + esc(x.t) + '</li>').join('') + '<li style="list-style:none;margin-left:-18px"><button type="button" class="upd-tg" style="margin-top:4px;background:none;border:1px solid currentColor;border-radius:999px;padding:3px 12px;color:inherit;font:inherit;cursor:pointer">접기 ▲</button></li></ul>'; el.style.display = '';
   const more = document.getElementById('upd-more'); const tg = (e, close) => { if (e) { e.preventDefault(); e.stopPropagation(); } const l = document.getElementById('upd-list'); const o = close ? false : l.style.display === 'none'; l.style.display = o ? '' : 'none'; more.textContent = o ? '접기' : '자세히'; if (!o) el.scrollIntoView({block:'nearest'}); }; more.onclick = (e) => tg(e); el.querySelectorAll('.upd-tg').forEach((b) => { b.onclick = (e) => tg(e, true); }); };
 getJ('updates.json').then(showUpd).catch(() => {});
-getJ('data.json').then((d) => { const ex = (o) => { if (o.up != null) { o.u = d.U[o.up] + o.u; delete o.up; } }; if (d.U) { d.members.forEach(ex); d.attend.forEach(ex); } if (d.A) { d.acts = d.A.map((r) => ({id:r[0], m:d.members[r[1]].id, t:d.T[r[2]], d:r[3] || '', x:r[4] || 0, r:r[5] || 0, s:'', ti:'', b:'', u:'', v:'', c:''})); delete d.A; } else { ACT_ALL = true; if (d.U) d.acts.forEach((a) => { ex(a); if (a.vi != null) { a.v = d.V[a.vi]; delete a.vi; } }); } ACT_ID = new Map(d.acts.map((a) => [a.id, a])); DATA = d; compute(); fillSelects(); route(); })
-  .catch((e) => { console.error(e); document.getElementById('home-lede').textContent = '데이터를 불러오지 못했습니다. 새로고침해 주세요.'; });
+getJ('data.json').then((d) => { const ex = (o) => { if (o.up != null) { o.u = d.U[o.up] + o.u; delete o.up; } }; if (d.U) { d.members.forEach(ex); d.attend.forEach(ex); } if (d.A) { d.acts = d.A.map((r) => ({id:r[0], m:d.members[r[1]].id, t:d.T[r[2]], d:r[3] || '', x:r[4] || 0, r:r[5] || 0, s:'', ti:'', b:'', u:'', v:'', c:''})); delete d.A; } else { ACT_ALL = true; if (d.U) d.acts.forEach((a) => { ex(a); if (a.vi != null) { a.v = d.V[a.vi]; delete a.vi; } }); } ACT_ID = new Map(d.acts.map((a) => [a.id, a])); DATA = d; compute(); cmp = cmp.filter((id) => byId[id]); fillSelects(); route(); })
+  .catch((e) => { console.error(e); document.querySelector('main').insertAdjacentHTML('afterbegin', LOAD_ERR); document.getElementById('home-lede').textContent = '데이터를 불러오지 못했습니다. 새로고침해 주세요.'; });
 }
 </script>
 </body>
