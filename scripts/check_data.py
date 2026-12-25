@@ -140,6 +140,47 @@ def check_attend(attend, by_id, who):
             )
 
 
+def check_attend_sources(root, data, by_id, council_of):
+    """출석 자료의 출처 표시(app.html)와 링크가 출석 기록의 설명과 맞는지 점검한다."""
+    try:
+        html = (root / "app.html").read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError):
+        return
+    labels = {}
+    for name in ("ATT_FOI", "ATT_FOI_PUB", "ATT_MIN"):
+        found = re.search(rf"const {name} = \{{(.*?)\}};", html)
+        if not found:
+            return
+        for code in re.findall(r"(\w+):1", found.group(1)):
+            labels.setdefault(code, set()).add("회의록 집계" if name == "ATT_MIN" else "정보공개청구 회신")
+    urls = data.get("U") if isinstance(data.get("U"), list) else []
+    wrong, links = {}, {}
+    for a in data.get("attend") if isinstance(data.get("attend"), list) else []:
+        member = by_id.get(a.get("m")) if isinstance(a, dict) and isinstance(a.get("m"), str) else None
+        if not member:
+            continue
+        code, note = member.get("c"), str(a.get("note") or "")
+        if "회의록" in note and "집계" in note:
+            source = "회의록 집계"
+        elif "정보공개청구 회신" in note and "같은 자료 수령" not in note:
+            source = "정보공개청구 회신"
+        else:
+            source = "의회 공개 자료"
+        if labels.get(code, {"의회 공개 자료"}) != {source}:
+            wrong[code] = source
+        base = urls[a["up"]] if in_range(a.get("up"), urls) else ""
+        url = base + str(a.get("u") or "")
+        if not url or ("clik.nanet.go.kr" in url and source != "회의록 집계"):
+            links[code] = links.get(code, 0) + 1
+    for code, source in wrong.items():
+        errors.append(
+            f"{council_of(code)}: 출석 기록의 출처는 '{source}'인데 app.html의 표시가 다릅니다. "
+            "ATT_FOI, ATT_FOI_PUB, ATT_MIN 목록을 확인해 주세요."
+        )
+    for code, count in links.items():
+        errors.append(f"{council_of(code)}: 출석 자료 링크가 비었거나 출처와 다른 곳을 가리킵니다({count}명).")
+
+
 def check_activities(data, members, who):
     """활동 목록(A)이 가리키는 의원과 활동 종류를 점검하고, 활동별 의원을 돌려준다."""
     owners = {}
@@ -217,6 +258,8 @@ def check(root):
     members = list_of(data, "members", "의원")
     by_id = check_members(members, who)
     check_attend(list_of(data, "attend", "출석"), by_id, who)
+
+    check_attend_sources(root, data, by_id, council_of)
 
     urls = list_of(data, "U", "주소")
     for kind, key in (("의원 페이지", "members"), ("출석 출처", "attend")):
