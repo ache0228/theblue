@@ -532,7 +532,7 @@ td.n,.nw{white-space:nowrap}
 const COUNCILS = [
   {id:'daegu', name:'대구광역시의회', type:'광역', region:'대구', status:'done', collected:'2026-12-07', url:'https://council.daegu.go.kr', note:'제10대 의원 36명 전원'},
   {id:'gyeongju', name:'경주시의회', type:'기초', region:'경북', status:'done', collected:'2026-12-08', url:'https://gyeongju.go.kr/council', note:'제10대 의원 22명 전원'},
-  {id:'ggc', name:'경기도의회', type:'광역', region:'경기', status:'done', collected:'2026-12-08', url:'https://www.ggc.go.kr', note:'제12대 의원 167명 전원 (시범 대상)'},
+  {id:'ggc', name:'경기도의회', type:'광역', region:'경기', status:'done', collected:'2026-12-26', url:'https://www.ggc.go.kr', note:'제12대 의원 167명 전원 (시범 대상)'},
   {id:'gjcouncil', name:'경기 광주시의회', type:'기초', region:'경기', status:'done', collected:'2026-12-08', url:'https://gjcouncil.go.kr', note:'제10대 의원 12명 전원 (시범 대상)'},
   {id:'gyeongnam', name:'경상남도의회', type:'광역', region:'경남', status:'done', collected:'2026-12-08', url:'https://council.gyeongnam.go.kr', note:'제13대 의원 68명 전원'},
   {id:'changwon', name:'창원특례시의회', type:'기초', region:'경남', status:'done', collected:'2026-12-08', url:'https://council.changwon.go.kr', note:'제5대 의원 45명 전원 (출석률 포함)'},
@@ -809,7 +809,7 @@ const cById = (id) => COUNCILS.find((c) => c.id === id);
 const chip = (p) => '<span class="chip ' + (p === '국민의힘' ? 'pp' : p === '더불어민주당' ? 'dp' : '') + '">' + esc(p) + '</span>';
 const fmt = (n, d = 1) => n == null ? '—' : Number(n).toFixed(d);
 // 의회마다 실제로 근거를 모은 항목. 없는 항목은 0점이 아니라 계산에서 뺀다.
-const COVER = {daegu:['legis', 'policy', 'attend'], gyeongju:['legis', 'policy', 'attend'], gjcouncil:['legis', 'policy', 'attend'], ggc:['legis', 'policy'], changwon:['legis', 'policy', 'attend'], suwon:['legis', 'policy', 'attend'], gyeongnam:['legis', 'policy', 'attend'], tongyeong:['legis', 'policy', 'attend'], seoul:['legis', 'policy', 'attend']};
+const COVER = {daegu:['legis', 'policy', 'attend'], gyeongju:['legis', 'policy', 'attend'], gjcouncil:['legis', 'policy', 'attend'], ggc:['legis', 'policy', 'attend'], changwon:['legis', 'policy', 'attend'], suwon:['legis', 'policy', 'attend'], gyeongnam:['legis', 'policy', 'attend'], tongyeong:['legis', 'policy', 'attend'], seoul:['legis', 'policy', 'attend']};
 const covC = (cid) => (COVER[cid] || []).reduce((t, k) => t + (+W[k] || 0), 0);
 const coverPct = (cid) => Math.round(covC(cid) / TOTW * 100);
 const covRange = () => { const v = doneIds().map(coverPct); const lo = Math.min(...v), hi = Math.max(...v); return lo === hi ? lo + '%' : lo + '~' + hi + '%'; };
