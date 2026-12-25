@@ -181,7 +181,7 @@ td.n,.nw{white-space:nowrap}
     <style>.vs.warn{background:light-dark(#fff4d6,#3a2e10);color:light-dark(#8a5a00,#f5c96b)}</style>
 <details class="fold" open><summary><h2 class="h2">의정활동 스타 BEST 5</h2></summary>
     <div class="podhead"><h2 class="h2" id="pod-title">의정활동 스타 BEST 5</h2><div class="podsel" id="pod-seg" role="group" aria-label="의회 선택"></div></div>
-    <p class="sub">같은 의회 안 환산점수 순위입니다. 별점은 의회 안 상위 비율(상위 10% ★5, 30% ★4, 60% ★3, 85% ★2)입니다. 카드를 누르면 근거를 볼 수 있습니다.</p>
+    <p class="sub" id="pod-sub">같은 의회 안 환산점수 순위입니다. 별점은 의회 안 상위 비율(상위 10% ★5, 30% ★4, 60% ★3, 85% ★2)입니다. 카드를 누르면 근거를 볼 수 있습니다.</p>
     <div class="podium" id="podium"></div>
     <div id="pod-rest"></div>
     </details>
@@ -357,7 +357,7 @@ td.n,.nw{white-space:nowrap}
         <li><b>출석 점수 산출</b>: 의회가 공개한 출석 통계나 정보공개청구 회신을 쓰고, 둘 다 없으면 본회의 회의록의 출석의원 명단으로 집계합니다. 다른 의원과 비교하지 않고 실제 출석률로 계산합니다.<code style="display:block;margin:4px 0 2px;font-size:13.5px;opacity:.85">출석 점수 = 항목 배점 × (출석 횟수 ÷ 출석 대상 회의 횟수)</code>출석 자료가 공개되지 않았거나 확보하지 못한 경우 ‘미수집’으로 표시하고 계산에서 뺍니다.</li>
         <li><b>종합 환산점수 산출</b>: 자료를 확보한 항목만으로 100점 만점 점수를 냅니다.<code style="display:block;margin:4px 0 2px;font-size:13.5px;opacity:.85">종합 환산점수 = (수집 완료 항목 점수 합계 ÷ 수집 완료 항목 배점 합계) × 100</code>미수집 항목은 계산에서 빼고, 해석을 돕기 위해 데이터 충족률을 함께 공개합니다.</li>
         <li><b>질문 집계 기준</b>: 시·도·군·구정 질문(본회의 구두질문)은 의원이 본회의 단상에 선 횟수, 곧 <b>본회의(차수)마다 1건</b>으로 셉니다. 의회마다 한 번의 질문을 주제별로 나눠 게시하기도 하고 한꺼번에 게시하기도 해서, 게시 건수가 아닌 실제 질문 횟수로 맞춘 것입니다. 주제별로 나뉜 나머지 항목도 기록에는 그대로 남깁니다.</li>
-        <li><b>순위 및 별점 산정</b>: 순위는 같은 의회 안의 종합 환산점수 순이며, 점수가 같으면 공동 순위이며, 같은 순위 안에서는 정당과 관계없이 이름 가나다순으로 나열합니다. 별점은 같은 의회 안 상대 순위 구간으로 매깁니다: 상위 10%까지 ★5, 30%까지 ★4, 60%까지 ★3, 85%까지 ★2, 그 밖은 ★1.</li>
+        <li><b>순위 및 별점 산정</b>: 순위는 같은 의회 안의 종합 환산점수 순이며, 점수가 같으면 공동 순위이며, 같은 순위 안에서는 정당과 관계없이 이름 가나다순으로 나열합니다. 별점은 같은 의회 안 상대 순위 구간으로 매깁니다: 상위 10%까지 ★5, 30%까지 ★4, 60%까지 ★3, 85%까지 ★2, 그 밖은 ★1. 데이터 충족률이 40%보다 낮은 의회는 점수·순위·별점을 매기지 않고 ‘확인 중’으로 표시합니다.</li>
       </ol></div>
   </div>
 
@@ -382,8 +382,8 @@ td.n,.nw{white-space:nowrap}
         <li><b>활동의 양과 질은 다를 수 있습니다</b>: 활동 건수를 중심으로 산출하므로 질문의 깊이, 조례의 실효성, 정책의 파급효과, 주민 생활의 실제 변화까지는 담지 못합니다. 점수는 의정활동을 살펴보는 출발점으로 활용해 주세요.</li>
         <li><b>직책에 따라 활동 여건이 다릅니다</b>: 부의장과 위원장도 회의 진행·위원회 운영 때문에 일반 의원과 발언 기회나 활동 방식이 다를 수 있습니다. 현행 기준에서는 의장만 순위에서 빼고, 그 밖의 직책 차이는 따로 보정하지 않습니다.</li>
         <li><b>재임 기간 차이는 보정하지 않습니다</b>: 보궐선거 등으로 임기 중간에 취임한 의원도 다른 의원과 같은 기준값으로 계산합니다. 활동한 기간이 짧으면 점수가 낮게 나올 수 있으니 함께 살펴봐 주세요.</li>
-        <li><b>데이터 충족률을 함께 보고 해석해 주세요</b>: 데이터 충족률이 낮은 의원도 점수·순위·별점은 그대로 공개합니다. 다만 충족률이 40%에 못 미치면 일부 항목만으로 산출된 결과라 실제 활동과 차이가 클 수 있습니다. 의원 화면의 충족률과 확보한 공식 기록을 함께 확인해 주세요.</li>
-        <li><b>「반영 자료 부족」 표시</b>: 의안과 발언·질문 가운데 한 가지 이하만 점수에 반영된 의회는 의원 목록과 의원 화면에 「반영 자료 부족」으로 표시합니다. 점수 산출 방식은 다른 의회와 같습니다.</li>
+        <li><b>데이터 충족률이 40%보다 낮으면 순위를 매기지 않습니다</b>: 일부 항목만으로 순서가 정해져 실제 활동과 차이가 클 수 있기 때문입니다. 이런 의회는 환산점수·순위·별점 자리에 ‘확인 중’으로 표시하고 의원별 활동 기록만 보여 드립니다. 자료가 채워지면 다시 매깁니다. 순위가 있는 의회도 충족률과 공식 기록을 함께 확인해 주세요.</li>
+        <li><b>「반영 자료 부족」 표시</b>: 의안과 발언·질문 가운데 한 가지 이하만 점수에 반영된 의회는 의원 목록과 의원 화면에 「반영 자료 부족」으로 표시합니다. 충족률이 40%보다 낮으면 순위를 매기지 않고 ‘확인 중’으로 표시합니다.</li>
         <li><b>오류 정정과 소명 기회를 보장합니다</b>: 사실과 다른 기록을 발견하셨다면 <a href="#report">오류 신고</a>로 알려 주세요. 공식 원문과 대조해 사실관계를 확인하고, 정정한 내용과 이유는 갱신 이력에 공개합니다. 의원 본인의 소명과 자료 보완 요청도 같은 창구로 받습니다.</li>
       </ol>
       <p class="sub" style="font-weight:700;margin-bottom:2px">숫자가 의정활동의 모든 것을 설명할 수는 없습니다.</p>
@@ -400,6 +400,7 @@ td.n,.nw{white-space:nowrap}
         <li>사실 정보만 싣고 AI 요약·분석은 넣지 않습니다. 나중에 넣게 되면 'AI 분석'이라고 따로 표시합니다.</li>
       </ul></div>
     <div class="card"><h2 class="h2">갱신 이력</h2><div class="scroll"><table class="stack"><thead><tr><th>날짜</th><th>내용</th></tr></thead><tbody>
+      <tr><td data-l="날짜">2026-12-26</td><td data-l="내용">입법 자료를 확인하지 못해 데이터 충족률이 40%보다 낮은 19개 의회(시흥·양천·검단·양산 등)는 환산점수·순위·별점을 매기지 않고 '확인 중'으로 표시. 출석과 발언·질문만으로 순서가 정해져 실제 활동과 차이가 클 수 있기 때문임. 의원별 활동 기록은 그대로 공개하며, 자료가 확인되면 다시 매김</td></tr>
       <tr><td data-l="날짜">2026-12-26</td><td data-l="내용">평가 기준 설명과 실제 계산이 다르던 부분을 정정. 의안·발언 자료를 확보하지 못했거나 공식 기록에 대표발의자가 적혀 있지 않은 13개 의회와 대표발의자를 확인하는 중인 4개 의회(시흥·양천·검단·양산)는 해당 항목을 0점이나 점수로 넣지 않고 계산에서 제외. 부평 1건·대전 서구 4건도 대표발의자를 확인할 때까지 점수에서 제외. 재임 기간 보정은 실제로 적용되지 않아 설명을 정정. 의원 검색은 의회를 골랐을 때만 점수순으로 정렬. 정당별 의정활동 평균 지표는 표시하지 않음</td></tr>
       <tr><td data-l="날짜">2026-12-26</td><td data-l="내용">출석 자료의 출처 표시를 전수 점검해 정정. 회의록으로 집계한 56개 의회가 '정보공개청구로 확보'로 잘못 표시되던 것을 '회의록으로 집계'로 바로잡고, 의회 누리집에 공개된 6개 의회(고양·세종·포항·완도·고흥·화천)는 공개로 표시. 비어 있거나 다른 곳으로 연결되던 출석 링크 54개 의회 809명분 정정. 의원 화면에 출석 자료의 출처와 집계 기간 표시. 의원 순위 변동 없음, 의회 기록 공개 점수는 일부 변동</td></tr>
       <tr><td data-l="날짜">2026-12-22</td><td data-l="내용">12월 8~18일 본회의 회의록(국회도서관 지방의정포털) 대조로 5분 자유발언 147건·조례안 등 95건·질문 3건 추가(47개 의회). 정보공개청구 회신과 의회 누리집 출석률 게시물로 93개 의회 출석을 공식 자료로 반영(본회의 기준). 공식 자료가 없는 55개 의회는 본회의 회의록 출석의원 명단으로 집계. 출석 수집 의회 232곳</td></tr>
@@ -849,9 +850,15 @@ const scored = (cid) => (COVER[cid] || []).filter((k) => !skipWhy(cid, k)); // �
 // 앞에 두 명이 함께 적혀 대표발의자를 확인하는 중인 의안(활동 번호: 의안번호). 기록에는 남기고 점수에서만 뺀다.
 const UNCONF = {BP001:'3532', EE038:'4618', EE036:'4620', EE032:'4624', EE015:'4666'};
 const covC = (cid) => scored(cid).reduce((t, k) => t + (+W[k] || 0), 0);
+// 충족률이 이 값보다 낮은 의회는 일부 항목만으로 순서가 정해지므로 환산점수·순위·별점을 매기지 않는다.
+// 입법 자료가 채워져 충족률이 오르면(COVER에 추가하거나 SKIP에서 지우면) 저절로 다시 매겨진다.
+const MIN_COV = 40;
+const held = (cid) => covC(cid) / TOTW * 100 < MIN_COV;
+const HOLD_MSG = '이 의회는 점수에 반영할 자료가 부족해(데이터 충족률 ' + MIN_COV + '% 미만) 자료를 확인할 때까지 환산점수·순위·별점을 매기지 않습니다. 의원별 활동 기록은 그대로 볼 수 있습니다.';
+const scoreTxt = (s) => s.hold ? '확인 중' : fmt(s.score);
 const coverPct = (cid) => Math.round(covC(cid) / TOTW * 100);
 const covRange = () => { const v = doneIds().map(coverPct); const lo = Math.min(...v), hi = Math.max(...v); return lo === hi ? lo + '%' : lo + '~' + hi + '%'; };
-const starHtml = (n) => n == null ? '<span class="sub" style="font-size:12.5px">의장 · 순위 제외</span>' : starHtml0(n);
+const starHtml = (s) => s.stars == null ? '<span class="sub" style="font-size:12.5px">' + (s.role ? '의장 · 순위 제외' : '확인 중') + '</span>' : starHtml0(s.stars);
 const starHtml0 = (n) => '<span class="stars" aria-label="별 ' + n + '개">' + '★'.repeat(n) + '<span class="off">' + '★'.repeat(5 - n) + '</span></span>';
 const rk = (r) => '<span class="rk' + (r <= 3 ? ' r' + r : '') + '">' + r + '</span>';
 // 경기 광주시의회(gjcouncil.go.kr, 경기도 광주시)와 광주광역시의회는 다른 의회다. id 접두어를 '경기광주'로 구분한다.
@@ -1095,7 +1102,7 @@ COVER["yesan"]=["legis", "policy", "attend"]; PFX["예산"]="yesan"; PFX_R["yesa
 COVER["yongin"]=["legis", "policy", "attend"]; PFX["용인"]="yongin"; PFX_R["yongin"]="용인"; CHAIRS["용인-06170"]='의장';
 COVER["yongsan"]=["legis", "policy", "attend"]; PFX["용산"]="yongsan"; PFX_R["yongsan"]="용산"; CHAIRS["용산-01121"]='의장';
 // GUA-END
-const rankTxt = (s) => s.rank == null ? '순위 제외(의장)' : s.rank + '위/' + s.of + '명';
+const rankTxt = (s) => s.rank == null ? (s.role ? '순위 제외(의장)' : '확인 중') : s.rank + '위/' + s.of + '명';
 const doneIds = () => COUNCILS.filter((c) => c.status === 'done').map((c) => c.id);
 
 function compute() {
@@ -1129,6 +1136,7 @@ function compute() {
       s.cov = own / TOTW * 100; s.score = own > 0 ? tot / own * 100 : null;
     });
     list.forEach((s) => { if (s.role) { s.rank = null; s.of = pool.length; s.stars = null; } });
+    if (held(cid)) { list.forEach((s) => { s.hold = true; s.score = s.rank = s.stars = null; s.of = pool.length; }); return; }
     pool.sort((a, b) => (b.score - a.score) || a.n.localeCompare(b.n, 'ko'));
     let prev = null, rank = 0;
     pool.forEach((s, i) => { if (prev === null || Math.abs(s.score - prev) > 1e-9) { rank = i + 1; prev = s.score; } s.rank = rank; s.of = pool.length; const pc = (rank - 1) / pool.length; s.stars = s.score <= 0 ? 0 : pc < 0.1 ? 5 : pc < 0.3 ? 4 : pc < 0.6 ? 3 : pc < 0.85 ? 2 : 1; });
@@ -1339,13 +1347,14 @@ function renderHome() {
   const stLabel = {done:'수집 완료', reachable:'수집 예정', blocked:'접근 차단', todo:'미착수'};
   document.querySelector('#council-table tbody').innerHTML = rows.map((c) => {
     const ms = SC.filter((s) => s.c === c.id), na = DATA.acts.filter((a) => byId[a.m] && byId[a.m].c === c.id).length;
-    return '<tr><td data-l="의회"><b>' + esc(c.name) + '</b><br><span class="sub" style="font-size:12.5px">' + ((COVER[c.id] || []).includes('attend') ? '<b>출석 자료: ' + attSrc(c.id) + '</b><br>' : '') + CATS.filter((k) => skipWhy(c.id, k.k)).map((k) => '<b>' + k.n + ' 점수 제외: ' + esc(skipWhy(c.id, k.k)) + '</b><br>').join('') + esc(c.note || '') + '</span></td><td data-l="구분" class="nw">' + c.type + '</td><td data-l="상태"><span class="st ' + c.status + '">' + stLabel[c.status] + '</span></td><td data-l="의원" class="n">' + (ms.length || '—') + '</td><td data-l="근거" class="n">' + (na || '—') + '</td><td data-l="충족률" class="n">' + (c.status === 'done' ? coverPct(c.id) + '%' : '<span class="na">0%</span>') + '</td><td data-l="기록 공개">' + (c.status === 'done' ? openHtml(c.id) : '<span class="na">—</span>') + '</td></tr>';
+    return '<tr><td data-l="의회"><b>' + esc(c.name) + '</b><br><span class="sub" style="font-size:12.5px">' + ((COVER[c.id] || []).includes('attend') ? '<b>출석 자료: ' + attSrc(c.id) + '</b><br>' : '') + CATS.filter((k) => skipWhy(c.id, k.k)).map((k) => '<b>' + k.n + ' 점수 제외: ' + esc(skipWhy(c.id, k.k)) + '</b><br>').join('') + esc(c.note || '') + '</span></td><td data-l="구분" class="nw">' + c.type + '</td><td data-l="상태"><span class="st ' + c.status + '">' + stLabel[c.status] + '</span>' + (c.status === 'done' && held(c.id) ? '<br><span class="st reachable" style="margin-top:4px">순위 확인 중</span>' : '') + '</td><td data-l="의원" class="n">' + (ms.length || '—') + '</td><td data-l="근거" class="n">' + (na || '—') + '</td><td data-l="충족률" class="n">' + (c.status === 'done' ? coverPct(c.id) + '%' : '<span class="na">0%</span>') + '</td><td data-l="기록 공개">' + (c.status === 'done' ? openHtml(c.id) : '<span class="na">—</span>') + '</td></tr>';
   }).join('') + (sel ? '' : '<tr><td colspan="7" class="sub">미착수 광역의회 ' + todoN + '곳은 지도에서 시·도를 누르면 보입니다. 기초의회 226곳 대부분도 미착수입니다.</td></tr>');
   renderPodium();
   renderOpenRank();
   renderPartyDist();
 }
 let podCouncil = '', podRegion = '';
+const POD_SUB = document.getElementById('pod-sub').textContent;
 function renderPodium() {
   const done = COUNCILS.filter((c) => c.status === 'done');
   if (!done.some((c) => c.id === podCouncil)) podCouncil = done[0].id;
@@ -1360,9 +1369,17 @@ function renderPodium() {
       (gw.length ? '<div class="preg"><span class="rtag">광역</span><div class="seg">' + gw.map(btn).join('') + '</div></div>' : '') +
       (gc.length ? '<div class="preg"><span class="rtag">시·군·구</span><div class="seg">' + gc.map(btn).join('') + '</div></div>' : '') +
     '</div></div>';
-  document.getElementById('pod-title').textContent = cById(podCouncil).name + ' 의정활동 스타 BEST 5';
+  const hold = held(podCouncil);
+  document.getElementById('pod-title').textContent = cById(podCouncil).name + (hold ? ' 의정활동 기록 (순위 확인 중)' : ' 의정활동 스타 BEST 5');
+  document.getElementById('pod-sub').textContent = hold ? HOLD_MSG : POD_SUB;
+  if (hold) {
+    const ms = SC.filter((s) => s.c === podCouncil).sort((a, b) => a.n.localeCompare(b.n, 'ko'));
+    document.getElementById('podium').innerHTML = '';
+    document.getElementById('pod-rest').innerHTML = '<div class="prest"><ol>' + ms.map((s) => '<li><a href="#' + hashId(s.id) + '"><span class="nm">' + esc(s.n) + '</span>' + chip(s.p) + '<span class="ds">' + esc(s.d) + '</span><span class="ch">' + (s.role ? '의장 · ' : '') + '조례 ' + (s.bill_new + s.bill_amend + s.bill_repeal) + ' · 질문 ' + (s.question_oral + s.question_written) + ' · 5분\u00a0' + s.speech + '</span></a></li>').join('') + '</ol></div>';
+    return;
+  }
   const list = SC.filter((s) => s.c === podCouncil && s.rank != null).sort((a, b) => a.rank - b.rank || a.n.localeCompare(b.n, 'ko')).slice(0, 5);
-  document.getElementById('podium').innerHTML = list.map((s) => '<a class="pod' + (s.rank <= 3 ? ' r' + s.rank : '') + '" href="#' + hashId(s.id) + '"><div class="medal">' + s.rank + '</div><div class="nm">' + esc(s.n) + '</div><div class="mt">' + chip(s.p) + '<span>' + esc(s.d) + '</span></div>' + starHtml(s.stars) + '<div class="tot">' + fmt(s.score) + '<small>점</small></div><div class="br">조례 ' + (s.bill_new + s.bill_amend + s.bill_repeal) + ' · 질문 ' + (s.question_oral + s.question_written) + ' · 5분\u00a0' + s.speech + '</div></a>').join('');
+  document.getElementById('podium').innerHTML = list.map((s) => '<a class="pod' + (s.rank <= 3 ? ' r' + s.rank : '') + '" href="#' + hashId(s.id) + '"><div class="medal">' + s.rank + '</div><div class="nm">' + esc(s.n) + '</div><div class="mt">' + chip(s.p) + '<span>' + esc(s.d) + '</span></div>' + starHtml(s) + '<div class="tot">' + fmt(s.score) + '<small>점</small></div><div class="br">조례 ' + (s.bill_new + s.bill_amend + s.bill_repeal) + ' · 질문 ' + (s.question_oral + s.question_written) + ' · 5분\u00a0' + s.speech + '</div></a>').join('');
   const all = SC.filter((s) => s.c === podCouncil).sort((a, b) => (a.rank == null) - (b.rank == null) || a.rank - b.rank || a.n.localeCompare(b.n, 'ko'));
   const rest = all.filter((s) => s.rank != null && !list.includes(s)), chairs = all.filter((s) => s.rank == null);
   document.getElementById('pod-rest').innerHTML = (rest.length || chairs.length) ? '<details class="prest"><summary class="pr-sum">' + esc(cById(podCouncil).name) + ' 6위부터 전체 순위 보기 <small>(' + (rest.length + chairs.length) + '명)</small></summary><ol>' +
@@ -1408,12 +1425,12 @@ function renderMembers() {
   const q = document.getElementById('f-q').value.trim(), fr = document.getElementById('f-region').value, fc = document.getElementById('f-council').value, ft = document.getElementById('f-type').value, fp = document.getElementById('f-party').value, pick = document.getElementById('f-sort');
   // 점수는 같은 의회 안에서만 비교하므로, 의회를 고르지 않으면 점수순 대신 이름순으로 보여 준다
   pick.options[0].textContent = fc ? '환산점수 높은 순' : '의회 안 점수순';
-  const so = pick.value === 'score' && !fc ? 'name' : pick.value;
+  const wait = fc && held(fc), so = pick.value === 'score' && (!fc || wait) ? 'name' : pick.value;
   let list = SC.filter((s) => (!q || s.n.includes(q)) && (!fr || s.council.region === fr) && (!fc || s.c === fc) && (!ft || s.council.type === ft) && (!fp || s.p === fp));
   const key = {score:(s) => -s.score, legis:(s) => -(s.bill_new + s.bill_amend + s.bill_repeal), policy:(s) => -(s.question_oral + s.question_written + s.speech), name:() => 0};
   list.sort((a, b) => (key[so](a) - key[so](b)) || (so === 'score' || so === 'name' || !fc ? 0 : -(a.score - b.score)) || a.n.localeCompare(b.n, 'ko'));
-  fillRows('member-table', list, (s) => '<tr><td data-l="비교"><input type="checkbox" aria-label="' + esc(s.n) + ' 비교에 추가" data-cmp="' + esc(s.id) + '"' + (cmp.includes(s.id) ? ' checked' : '') + ' style="width:22px;height:22px"></td><td data-l="순위" class="nw">' + (s.rank == null ? '<span class="sub" style="font-size:12.5px">의장<br>순위 제외</span>' : rk(s.rank) + ' <span class="sub" style="font-size:12px">/' + s.of + '</span>') + '</td><td data-l="의원"><a href="#' + hashId(s.id) + '"><b>' + esc(s.n) + '</b></a><br><span class="sub" style="font-size:12.5px">' + esc(s.d) + '</span></td><td data-l="의회">' + esc(s.council.name) + thinTag(s.c) + '</td><td data-l="정당">' + chip(s.p) + '</td><td data-l="별점">' + starHtml(s.stars) + '</td><td data-l="환산점수" class="n"><span class="pill">' + fmt(s.score) + '</span></td><td data-l="조례 제정" class="n">' + s.bill_new + '</td><td data-l="조례 개정" class="n">' + s.bill_amend + '</td><td data-l="시정질문" class="n">' + (s.question_oral + s.question_written) + '</td><td data-l="5분발언" class="n">' + s.speech + '</td><td data-l="충족률" class="n">' + Math.round(s.cov) + '%</td></tr>', '<tr><td colspan="12">조건에 맞는 의원이 없습니다.</td></tr>');
-  document.getElementById('member-count').textContent = list.length + '명 · 순위는 같은 의회 안 순위' + (fc ? '' : ' · 의회를 고르면 점수순으로 볼 수 있습니다');
+  fillRows('member-table', list, (s) => '<tr><td data-l="비교"><input type="checkbox" aria-label="' + esc(s.n) + ' 비교에 추가" data-cmp="' + esc(s.id) + '"' + (cmp.includes(s.id) ? ' checked' : '') + ' style="width:22px;height:22px"></td><td data-l="순위" class="nw">' + (s.rank == null ? '<span class="sub" style="font-size:12.5px">' + (s.role ? '의장<br>순위 제외' : '확인 중') + '</span>' : rk(s.rank) + ' <span class="sub" style="font-size:12px">/' + s.of + '</span>') + '</td><td data-l="의원"><a href="#' + hashId(s.id) + '"><b>' + esc(s.n) + '</b></a><br><span class="sub" style="font-size:12.5px">' + esc(s.d) + '</span></td><td data-l="의회">' + esc(s.council.name) + thinTag(s.c) + '</td><td data-l="정당">' + chip(s.p) + '</td><td data-l="별점">' + starHtml(s) + '</td><td data-l="환산점수" class="n">' + (s.hold ? '<span class="sub" style="font-size:12.5px">확인 중</span>' : '<span class="pill">' + fmt(s.score) + '</span>') + '</td><td data-l="조례 제정" class="n">' + s.bill_new + '</td><td data-l="조례 개정" class="n">' + s.bill_amend + '</td><td data-l="시정질문" class="n">' + (s.question_oral + s.question_written) + '</td><td data-l="5분발언" class="n">' + s.speech + '</td><td data-l="충족률" class="n">' + Math.round(s.cov) + '%</td></tr>', '<tr><td colspan="12">조건에 맞는 의원이 없습니다.</td></tr>');
+  document.getElementById('member-count').textContent = list.length + '명 · 순위는 같은 의회 안 순위' + (wait ? ' · 이 의회는 자료를 확인하는 중이라 순위와 점수가 없습니다' : fc ? '' : ' · 의회를 고르면 점수순으로 볼 수 있습니다');
   renderCmpBar();
 }
 document.getElementById('f-region').addEventListener('change', fillCouncilSel);
@@ -1471,8 +1488,8 @@ function renderMember(mid) {
   const acts = DATA.acts.filter((a) => a.m === mid).sort((a, b) => b.d.localeCompare(a.d));
   const nHave = CATS.filter((c) => s.cat[c.k] != null).length;
   const catRows = CATS.map((c) => '<div><span>' + c.n + '</span>' + (s.cat[c.k] != null ? '<div class="track"><div class="fill" style="width:' + (W[c.k] ? s.cat[c.k] / W[c.k] * 100 : 0) + '%"></div></div><span style="text-align:right;font-variant-numeric:tabular-nums">' + fmt(s.cat[c.k]) + ' / ' + W[c.k] + '</span>' : '<span class="na">미수집 (점수 계산에서 제외)' + (skipWhy(s.c, c.k) ? '<br><small>' + esc(skipWhy(s.c, c.k)) + '</small>' : '') + '</span><span class="na" style="text-align:right">— / ' + W[c.k] + '</span>') + '</div>').join('');
-  body.innerHTML = '<div class="card"><div class="ph"><div class="avatar" aria-hidden="true">' + esc(s.n.slice(0, 1)) + '</div><div><h1 class="h1" style="margin:0">' + esc(s.n) + '</h1><div>' + esc(s.council.name) + ' · ' + esc(s.d) + ' ' + chip(s.p) + '</div>' + (isThin(s.c) ? '<div class="sub" style="margin:4px 0 0;color:#b45309">⚠ 이 의회는 점수에 반영할 수 있는 의정활동 자료가 부족해, 점수가 일부 항목만으로 산출되었습니다. 실제 활동과 차이가 클 수 있습니다.</div>' : '') + '<div class="sub" style="margin:2px 0 0">평가기간 2026.07 ~ ' + esc(s.council.collected) + ' (수집일 기준)</div></div></div>' +
-    '<div class="prof"><div><div class="big"><div><div class="l">환산점수</div><div class="v" style="color:var(--pink)">' + fmt(s.score) + '</div><div class="l">' + starHtml(s.stars) + '</div></div><div><div class="l">같은 의회 순위</div><div class="v">' + (s.rank == null ? '—' : s.rank + '위') + '</div><div class="l">' + (s.rank == null ? '의장은 순위 제외' : s.of + '명 중') + '</div></div><div><div class="l">데이터 충족률</div><div class="v">' + Math.round(s.cov) + '%</div><div class="l">' + CATS.length + '개 중 ' + nHave + '개 항목</div></div></div>' +
+  body.innerHTML = '<div class="card"><div class="ph"><div class="avatar" aria-hidden="true">' + esc(s.n.slice(0, 1)) + '</div><div><h1 class="h1" style="margin:0">' + esc(s.n) + '</h1><div>' + esc(s.council.name) + ' · ' + esc(s.d) + ' ' + chip(s.p) + '</div>' + (s.hold ? '<div class="sub" style="margin:4px 0 0;color:#b45309">⚠ ' + HOLD_MSG + '</div>' : isThin(s.c) ? '<div class="sub" style="margin:4px 0 0;color:#b45309">⚠ 이 의회는 점수에 반영할 수 있는 의정활동 자료가 부족해, 점수가 일부 항목만으로 산출되었습니다. 실제 활동과 차이가 클 수 있습니다.</div>' : '') + '<div class="sub" style="margin:2px 0 0">평가기간 2026.07 ~ ' + esc(s.council.collected) + ' (수집일 기준)</div></div></div>' +
+    '<div class="prof"><div><div class="big"><div><div class="l">환산점수</div><div class="v"' + (s.hold ? ' style="font-size:20px"' : ' style="color:var(--pink)"') + '>' + scoreTxt(s) + '</div><div class="l">' + (s.hold ? '별점 없음' : starHtml(s)) + '</div></div><div><div class="l">같은 의회 순위</div><div class="v">' + (s.rank == null ? '—' : s.rank + '위') + '</div><div class="l">' + (s.rank == null ? (s.role ? '의장은 순위 제외' : '확인 중') : s.of + '명 중') + '</div></div><div><div class="l">데이터 충족률</div><div class="v">' + Math.round(s.cov) + '%</div><div class="l">' + CATS.length + '개 중 ' + nHave + '개 항목</div></div></div>' +
     '<div class="big"><div><div class="l">조례 대표발의</div><div class="v" style="font-size:28px">' + (s.bill_new + s.bill_amend + s.bill_repeal) + '건</div><div class="l">제정 ' + s.bill_new + ' · 개정 ' + s.bill_amend + (s.bill_repeal ? ' · 폐지 ' + s.bill_repeal : '') + (s.unconf ? '<br>대표발의자 확인 중 ' + s.unconf + '건은 점수 제외' : '') + '</div></div><div><div class="l">시정질문</div><div class="v" style="font-size:28px">' + (s.question_oral + s.question_written) + '건</div><div class="l">본회의 ' + s.question_oral + ' · 서면 ' + s.question_written + '</div></div><div><div class="l">출석률</div>' + (s.att ? '<div class="v" style="font-size:28px">' + Math.round(s.att.present / s.att.days * 100) + '%</div><div class="l">' + s.att.present + '/' + s.att.days + '일' + (safeUrl(s.att.u) ? ' · <a href="' + esc(safeUrl(s.att.u)) + '" target="_blank" rel="noopener">' + (ATT_FOI[s.c] || ATT_FOI_PUB[s.c] ? '의회 누리집' : '원문') + '</a>' : '') + '</div>' : '<div class="v na" style="font-size:28px">미수집</div><div class="l">5분발언 ' + s.speech + '건</div>') + '</div></div>' +
     (s.att ? '<p class="sub" style="margin:8px 0 0">출석 자료: ' + attSrc(s.c) + (s.att.period ? ' · ' + esc(s.att.period) : '') + '</p>' : '') +
     '<h2 class="h2" style="margin-top:14px">항목별 점수</h2><div class="catlist">' + catRows + '</div>' +
@@ -1490,7 +1507,7 @@ let pendingReport = '';
 function reportHtml(s, acts) {
   return '<!DOCTYPE html><html lang="ko"><meta charset="utf-8"><title>' + esc(s.n) + ' 의정활동 리포트</title><style>body{font-family:"Noto Sans KR",sans-serif;max-width:800px;margin:40px auto;color:#121a26}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #ddd;padding:6px;text-align:left;font-size:13px}h1{color:#13294b}</style>' +
     '<h1>' + esc(s.n) + ' 의정활동 리포트</h1><p>' + esc(s.council.name) + ' · ' + esc(s.d) + ' · ' + esc(s.p) + '<br>평가기간 2026.07 ~ ' + esc(s.council.collected) + ' · 우리동네 의원 스코어보드 · 파란양말단</p>' +
-    '<p>환산점수 ' + fmt(s.score) + '점 (같은 의회 ' + rankTxt(s) + ') · 데이터 충족률 ' + Math.round(s.cov) + '%</p><table><tr><th>항목</th><th>점수</th><th>배점</th></tr>' + CATS.map((c) => '<tr><td>' + c.n + '</td><td>' + (s.cat[c.k] != null ? fmt(s.cat[c.k]) : '미수집') + '</td><td>' + W[c.k] + '</td></tr>').join('') + '</table>' +
+    '<p>환산점수 ' + (s.hold ? '확인 중' : fmt(s.score) + '점') + ' (같은 의회 ' + rankTxt(s) + ') · 데이터 충족률 ' + Math.round(s.cov) + '%</p><table><tr><th>항목</th><th>점수</th><th>배점</th></tr>' + CATS.map((c) => '<tr><td>' + c.n + '</td><td>' + (s.cat[c.k] != null ? fmt(s.cat[c.k]) : '미수집') + '</td><td>' + W[c.k] + '</td></tr>').join('') + '</table>' +
     '<h2>근거 ' + acts.length + '건</h2><table><tr><th>활동일</th><th>항목</th><th>내용</th><th>원문</th><th>검증</th></tr>' + acts.map((a) => '<tr><td>' + esc(a.d) + '</td><td>' + esc(TYPE_LABEL[a.t]) + '</td><td>' + esc(a.ti) + '</td><td>' + esc(a.u) + '</td><td>' + esc(vLabel(a)) + '</td></tr>').join('') + '</table><p style="font-size:12px;color:#666">건수 기반 평가이며 질의의 질과 조례의 실효성은 반영하지 않습니다. 브라우저 인쇄 기능으로 PDF로 저장할 수 있습니다.</p></html>';
 }
 
@@ -1499,7 +1516,7 @@ function renderCompare() {
   const list = cmp.map((id) => byId[id]).filter(Boolean), body = document.getElementById('cmp-body');
   document.getElementById('cmp-lede').textContent = list.length ? list.length + '명을 비교합니다. 다른 의회 의원끼리는 의회 안 정규화 점수라 참고용으로만 보세요.' : '의원 검색 화면에서 비교할 의원을 최대 4명 체크하세요.';
   if (!list.length) { body.innerHTML = '<a class="btn pri" href="#members" style="text-decoration:none;display:inline-flex;align-items:center">의원 검색으로 가기</a>'; return; }
-  const rows = [['같은 의회 순위', (s) => rankTxt(s)], ['환산점수', (s) => '<b>' + fmt(s.score) + '</b>'], ...CATS.map((c) => [c.n, (s) => s.cat[c.k] != null ? fmt(s.cat[c.k]) + ' / ' + W[c.k] : '<span class="na">미수집</span>']), ['조례 제정·전부개정', (s) => s.bill_new], ['조례 일부개정·폐지', (s) => s.bill_amend + s.bill_repeal], ['시정질문(본회의·서면)', (s) => s.question_oral + '·' + s.question_written], ['5분 자유발언', (s) => s.speech]];
+  const rows = [['같은 의회 순위', (s) => rankTxt(s)], ['환산점수', (s) => '<b>' + scoreTxt(s) + '</b>'], ...CATS.map((c) => [c.n, (s) => s.cat[c.k] != null ? fmt(s.cat[c.k]) + ' / ' + W[c.k] : '<span class="na">미수집</span>']), ['조례 제정·전부개정', (s) => s.bill_new], ['조례 일부개정·폐지', (s) => s.bill_amend + s.bill_repeal], ['시정질문(본회의·서면)', (s) => s.question_oral + '·' + s.question_written], ['5분 자유발언', (s) => s.speech]];
   body.innerHTML = '<div class="grid g2"><div class="card"><div class="legend" style="margin:0 0 8px">' + list.map((s, i) => '<span><i style="background:' + SERIES[i] + ';border:0"></i>' + esc(s.n) + '</span>').join('') + '</div><div class="fig" role="img" aria-label="의원 비교 레이더"><svg id="c-radar"></svg></div></div>' +
     '<div class="card"><div class="scroll"><table class="cmp"><thead><tr><th>항목</th>' + list.map((s, i) => '<th class="n" style="color:' + SERIES[i] + '"><a href="#' + hashId(s.id) + '" style="color:inherit">' + esc(s.n) + '</a></th>').join('') + '</tr></thead><tbody>' + rows.map(([l, f]) => '<tr><td>' + l + '</td>' + list.map((s) => '<td class="n">' + f(s) + '</td>').join('') + '</tr>').join('') + '<tr><td>소속</td>' + list.map((s) => '<td class="n">' + esc(s.council.name) + '<br>' + chip(s.p) + '</td>').join('') + '</tr></tbody></table></div></div></div>';
   radar(document.getElementById('c-radar'), list);
@@ -1599,7 +1616,7 @@ document.getElementById('w-save').addEventListener('click', () => {
 document.getElementById('w-reset').addEventListener('click', () => { W = Object.assign({}, DEF_W); P = Object.assign({}, DEF_P); store.set('w', W); store.set('p', P); compute(); renderAdmin(); document.getElementById('w-msg').textContent = '기본 배점으로 되돌렸습니다.'; });
 
 function csvOf(rows) { return '﻿' + rows.map((r) => r.map((v) => { const s = String(v == null ? '' : v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }).join(',')).join('\n'); }
-const memberCsv = () => csvOf([['member_id', '이름', '의회', '정당', '선거구', '환산점수', '의회내순위', '의원수', '데이터충족률', ...CATS.map((c) => c.n + '점수'), '조례제정', '조례개정', '시정질문본회의', '서면질문', '5분발언'], ...SC.map((s) => [s.id, s.n, s.council.name, s.p, s.d, fmt(s.score), s.rank, s.of, Math.round(s.cov) + '%', ...CATS.map((c) => s.cat[c.k] != null ? fmt(s.cat[c.k]) : '미수집'), s.bill_new, s.bill_amend, s.question_oral, s.question_written, s.speech])]);
+const memberCsv = () => csvOf([['member_id', '이름', '의회', '정당', '선거구', '환산점수', '의회내순위', '의원수', '데이터충족률', ...CATS.map((c) => c.n + '점수'), '조례제정', '조례개정', '시정질문본회의', '서면질문', '5분발언'], ...SC.map((s) => [s.id, s.n, s.council.name, s.p, s.d, scoreTxt(s), s.rank, s.of, Math.round(s.cov) + '%', ...CATS.map((c) => s.cat[c.k] != null ? fmt(s.cat[c.k]) : '미수집'), s.bill_new, s.bill_amend, s.question_oral, s.question_written, s.speech])]);
 const actsCsv = () => csvOf([['근거번호', 'member_id', '이름', '의회', '항목', '활동일', '회기', '내용', '의안번호', '원문URL', '수집일', '검증상태'], ...DATA.acts.map((a) => [a.id, a.m, byId[a.m].n, byId[a.m].council.name, TYPE_LABEL[a.t], a.d, a.s, a.ti, a.b, a.u, a.c, vLabel(a)])]);
 async function saveFile(name, data, type, msgId) {
   const msg = document.getElementById(msgId);
