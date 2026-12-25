@@ -1,0 +1,20 @@
+name: 데이터 점검
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: 데이터 오류 점검
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: 데이터 파일 점검
+        run: python3 scripts/check_data.py
