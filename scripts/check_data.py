@@ -203,6 +203,13 @@ def check_unconfirmed_bills(root, details):
             )
 
 
+# 이름에 의회 이름이 있어도 점수에 넣는 조례: 의원·직원 규율, 집행부 견제
+SCORED_COUNCIL_WORDS = (
+    "윤리강령|윤리실천|행동강령|청렴|부패방지|갑질|괴롭힘|성희롱|성폭력"
+    "|행정사무감사|행정사무조사|인사청문"
+)
+
+
 def check_council_ordinances(data, details):
     """의회 운영 조례 표시(활동 목록 7번째 칸)가 조례 이름과 맞는지 점검한다. 표시된 조례는 0점이다."""
     types = data.get("T") if isinstance(data.get("T"), list) else []
@@ -215,9 +222,9 @@ def check_council_ordinances(data, details):
         detail = bills.get(row[0])
         if not isinstance(detail, list) or len(detail) != DETAIL_LEN:
             continue
-        title = re.sub(r"\s+", "", str(detail[1]))
+        title = re.sub(r"[\s·ㆍ.]+", "", str(detail[1]))
         ordinance = types[row[2]] in ("bill_new", "bill_amend", "bill_repeal")
-        expected = ordinance and bool(re.search("(시|군|구|도)의회", title))
+        expected = ordinance and bool(re.search("(시|군|구|도)의회", title)) and not re.search(SCORED_COUNCIL_WORDS, title)
         if expected != bool(len(row) > 6 and row[6]):
             errors.append(
                 f"활동 '{row[0]}': 의회 운영 조례 표시가 조례 이름과 맞지 않습니다({detail[1]}). "
