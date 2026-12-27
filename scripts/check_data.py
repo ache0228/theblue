@@ -203,6 +203,28 @@ def check_unconfirmed_bills(root, details):
             )
 
 
+def check_council_ordinances(data, details):
+    """의회 운영 조례 표시(활동 목록 7번째 칸)가 조례 이름과 맞는지 점검한다. 표시된 조례는 0점이다."""
+    types = data.get("T") if isinstance(data.get("T"), list) else []
+    bills = details.get("acts/_bills.json")
+    if not isinstance(bills, dict):
+        return
+    for row in data.get("A") if isinstance(data.get("A"), list) else []:
+        if not isinstance(row, list) or len(row) < 4 or not in_range(row[2], types):
+            continue
+        detail = bills.get(row[0])
+        if not isinstance(detail, list) or len(detail) != DETAIL_LEN:
+            continue
+        title = re.sub(r"\s+", "", str(detail[1]))
+        ordinance = types[row[2]] in ("bill_new", "bill_amend", "bill_repeal")
+        expected = ordinance and bool(re.search("(시|군|구|도)의회", title))
+        if expected != bool(len(row) > 6 and row[6]):
+            errors.append(
+                f"활동 '{row[0]}': 의회 운영 조례 표시가 조례 이름과 맞지 않습니다({detail[1]}). "
+                "data.json 활동 목록의 7번째 칸을 확인해 주세요."
+            )
+
+
 def check_activities(data, members, who):
     """활동 목록(A)이 가리키는 의원과 활동 종류를 점검하고, 활동별 의원을 돌려준다."""
     owners = {}
@@ -292,6 +314,7 @@ def check(root):
                 member = row if key == "members" else by_id.get(str(row.get("m")), {})
                 errors.append(f"{who(member)}: {kind} 주소 번호가 주소 목록에 없습니다.")
 
+    check_council_ordinances(data, details)
     owners = check_activities(data, members, who)
     for name, content in details.items():
         if content is not None:
