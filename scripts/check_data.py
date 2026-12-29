@@ -281,6 +281,35 @@ def check_details(name, details, owners, data, council_of, who):
             errors.append(f"{label}: 활동 '{aid}'의 확인 상태 번호가 확인 상태 목록에 없습니다.")
 
 
+def check_reference(root, by_id):
+    """행정사무감사·예산 참고 자료(ref/*.json)를 점검한다. 점수에는 쓰지 않는다."""
+    councils = {str(m.get("c")) for m in by_id.values()}
+    for council in sorted(councils - {p.stem for p in (root / "ref").glob("*.json")}):
+        errors.append(f"ref/{council}.json: 파일이 없습니다. 자료가 없는 의회도 '미수집' 파일이 필요합니다.")
+    for path in sorted((root / "ref").glob("*.json")):
+        name = f"ref/{path.name}"
+        ref = load(root, name)
+        if ref is None:
+            continue
+        if not isinstance(ref, dict) or not all(k in ref for k in ("asof", "st", "w", "m", "hold")):
+            errors.append(f"{name}: 파일 형식이 다릅니다.")
+            continue
+        for member in [*ref["m"], *ref["hold"]]:
+            if by_id.get(member, {}).get("c") != path.stem:
+                errors.append(f"{name}: '{member}'은(는) 이 의회 의원이 아닙니다.")
+        for member, kinds in ref["m"].items():
+            if member in ref["hold"]:
+                errors.append(f"{name}: '{member}'은(는) 확인 중인데 값이 들어 있습니다.")
+            for state, days in zip(ref["st"], kinds):
+                if days and state != 1:
+                    errors.append(f"{name}: '{member}'에 미수집·확인 중 항목의 값이 들어 있습니다.")
+                if len({day[0] for day in days}) != len(days):
+                    errors.append(f"{name}: '{member}'의 같은 날짜가 두 번 들어 있습니다.")
+                for day in days:
+                    if not (re.fullmatch(r"20\d\d-\d\d-\d\d", day[0]) and in_range(day[1], ref["w"]) and day[2] in (0, 1, 2, 3) and re.fullmatch(r"CLIK\w+", day[3])):
+                        errors.append(f"{name}: '{member}'의 {day[0]} 값이 잘못되었습니다.")
+
+
 def check(root):
     councils = load_councils(root)
 
@@ -312,6 +341,7 @@ def check(root):
     members = list_of(data, "members", "의원")
     by_id = check_members(members, who)
     check_attend(list_of(data, "attend", "출석"), by_id, who)
+    check_reference(root, by_id)
 
     check_attend_sources(root, data, by_id, council_of)
 
