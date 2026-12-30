@@ -65,8 +65,11 @@ body{background:light-dark(linear-gradient(160deg,#f4f1ff 0%,#fff3f7 55%,#fff9ec
 .top .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
 .brand{font-weight:800;font-size:22px;color:var(--navy);text-decoration:none;display:flex;align-items:center;gap:10px;font-family:"Do Hyeon","Noto Sans KR",sans-serif}
 .brand img{width:40px;height:44px;object-fit:contain}
-@media(max-width:700px){.brand span{font-size:18px}.brand small{display:none}}
-.brand small{font-family:"Noto Sans KR",sans-serif;font-size:12px;font-weight:500;color:var(--muted)}
+@media(max-width:700px){.brand{flex:1 1 0;min-width:0;gap:8px}.brand span{font-size:16.5px;line-height:1.25;letter-spacing:-.02em}}
+@media(min-width:1320px){.brand small{display:inline!important}}
+.topshare{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--navy-soft);color:var(--navy);font-weight:700;font-size:14px;cursor:pointer;flex:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99;width:max-content;max-width:calc(100vw - 32px);box-sizing:border-box;padding:12px 18px;border-radius:12px;background:#1b2333;color:#fff;font-size:15px;line-height:1.6;box-shadow:0 8px 24px rgba(0,0,0,.3)}.toast:empty{display:none}
+.brand small{display:none;font-family:"Noto Sans KR",sans-serif;font-size:12px;font-weight:500;color:var(--muted)}
 .nav{display:flex;gap:4px;overflow-x:auto;flex:1}
 .nav a{flex:none;text-decoration:none;color:var(--muted);padding:8px 12px;border-radius:8px;font-size:15px;font-weight:500}
 .nav a[aria-current=page]{color:#fff;background:linear-gradient(120deg,#3d7bff,#8b5cf6 55%,#ff4f8b);font-weight:800}
@@ -77,11 +80,13 @@ body{background:light-dark(linear-gradient(160deg,#f4f1ff 0%,#fff3f7 55%,#fff9ec
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#home"><img src="logo.png" alt="파란양말단"><span>우리동네 의원, 얼만큼 일할까?</span><small>파란양말단 제작</small></a>
+    <button type="button" id="top-share" class="topshare" aria-label="이 사이트 공유하기">공유</button>
     <nav class="nav" id="nav">
       <a href="#home">전국 현황</a><a href="#members">의원 검색</a><a href="#compare">의원 비교</a><a href="#bills">조례 분석</a><a href="#method">평가 기준</a><a href="#report">오류 신고</a><a href="#cheer">응원해주세요</a>
     </nav>
   </div>
 </header>
+<div class="toast" id="share-msg" role="status"></div>
 <div class="demo"><div class="wrap"><b>전국 지방의회 243곳 전체 공개</b> · <span id="demo-list">광역의회 · 기초의회</span> · <span id="demo-date">2026년 12월 9일</span> 기준<br><span style="opacity:.85">공식 기록·정보공개 회신 기준이며, 미수집 자료는 0점 처리하지 않습니다. 새 기록이 공개되면 순위가 바뀔 수 있습니다.</span><div id="upd" style="display:none;margin-top:8px"></div></div></div>
 
 <style>
@@ -138,6 +143,7 @@ td.n,.nw{white-space:nowrap}
   .hero form{display:flex;gap:8px;max-width:520px}
   .hero input{flex:1;min-height:52px;border:0;border-radius:12px;padding:0 16px;font-size:17px;background:#fff;color:#121a26}
   .hero button{min-height:52px;border:0;border-radius:12px;padding:0 20px;font-weight:800;font-size:16px;background:#ffd84d;color:#3b2a00;cursor:pointer}
+  .hero .hshare{margin-top:10px;width:100%;max-width:520px;background:rgba(255,255,255,.2);color:#fff;border:1.5px solid rgba(255,255,255,.75)}
   .hero .sock{justify-self:center;width:min(240px,70%);filter:drop-shadow(0 14px 18px rgba(0,0,0,.25))}
   .hero .kpis{grid-column:1/-1;margin:0}
   .hero .kpi{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);color:#fff;box-shadow:none}
@@ -152,6 +158,7 @@ td.n,.nw{white-space:nowrap}
       <p id="home-lede"></p>
       <details id="home-more" style="margin:-8px 0 16px;max-width:52ch"><summary style="cursor:pointer;font-weight:700;opacity:.95">수집한 의회 목록 보기</summary><div id="home-list" style="max-height:180px;overflow-y:auto;margin-top:8px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.16);font-size:14px;line-height:1.7"></div></details>
       <form id="hero-search" role="search"><input id="hero-q" type="search" placeholder="의원 이름을 입력하세요" aria-label="의원 이름 검색"><button type="submit">찾아보기</button></form>
+      <button type="button" id="home-share" class="hshare">카카오톡 등으로 공유하기</button>
     </div>
     <div class="sockwrap" style="justify-self:center;display:flex;flex-direction:column;align-items:center;gap:10px"><img class="sock" src="logo.png" alt="" style="width:min(240px,100%)"><span class="kick kick-m">파란양말단 제작 · 전국 지방의회 의정활동 스코어보드</span><div id="visit-count" class="visit" style="background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 14px;font-weight:800;font-size:14px;color:#fff;white-space:nowrap" hidden></div></div>
     <div class="kpis" id="kpis"></div>
@@ -1536,13 +1543,14 @@ function renderMember(mid) {
     '<div class="big"><div><div class="l">조례 대표발의</div><div class="v" style="font-size:28px">' + (s.bill_new + s.bill_amend + s.bill_repeal) + '건</div><div class="l">제정 ' + s.bill_new + ' · 개정 ' + s.bill_amend + (s.bill_repeal ? ' · 폐지 ' + s.bill_repeal : '') + (s.unconf ? '<br>대표발의자 확인 중 ' + s.unconf + '건은 점수 제외' : '') + (nOrd ? '<br>이 중 의회 운영 조례 ' + nOrd + '건(0점)' : '') + '<br>공동발의 제외</div></div><div><div class="l">시정질문</div><div class="v" style="font-size:28px">' + (s.question_oral + s.question_written) + '건</div><div class="l">본회의 ' + s.question_oral + ' · 서면 ' + s.question_written + '</div></div><div><div class="l">출석률</div>' + (s.att ? '<div class="v" style="font-size:28px">' + Math.round(s.att.present / s.att.days * 100) + '%</div><div class="l">' + s.att.present + '/' + s.att.days + '일' + (safeUrl(s.att.u) ? ' · <a href="' + esc(safeUrl(s.att.u)) + '" target="_blank" rel="noopener">' + (ATT_FOI[s.c] || ATT_FOI_PUB[s.c] ? '의회 누리집' : '원문') + '</a>' : '') + '</div>' : '<div class="v na" style="font-size:28px">미수집</div><div class="l">5분발언 ' + s.speech + '건</div>') + '</div></div>' +
     (s.att ? '<p class="sub" style="margin:8px 0 0">출석 자료: ' + attSrc(s.c) + (s.att.period ? ' · ' + esc(s.att.period) : '') + '. 결석 사유는 반영하지 않았습니다. 출석률은 점수에 넣지 않고 동점일 때만 순위를 가릅니다.' + (attRate(s) < LOW_ATT ? ' <b style="color:#b45309">출석률이 80%보다 낮습니다.</b>' : '') + '</p>' : '') +
     '<h2 class="h2" style="margin-top:14px">항목별 점수</h2><div class="rulebox">' + ruleHtml(false) + '</div><div class="catlist">' + catRows + '</div>' +
-    '<div class="actions"><button class="btn" type="button" id="d-cmp">' + (cmp.includes(mid) ? '비교에서 빼기' : '비교에 추가') + '</button><button class="btn" type="button" id="d-rep">리포트 저장</button><a class="btn" href="#report" id="d-err" style="text-decoration:none;display:inline-flex;align-items:center">이 의원 오류 신고</a>' + (safeUrl(s.u) ? '<a class="btn" href="' + esc(safeUrl(s.u)) + '" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">' + (SC.filter((x) => x.c === s.c && x.u === s.u).length > 2 ? '의회 의원 소개 (목록)' : '의회 공식 프로필') + '</a>' : '') + '</div><p class="sub" id="d-msg"></p></div>' +
+    '<div class="actions"><button class="btn" type="button" id="d-cmp">' + (cmp.includes(mid) ? '비교에서 빼기' : '비교에 추가') + '</button><button class="btn" type="button" id="d-share">링크 공유</button><button class="btn" type="button" id="d-rep">리포트 저장</button><a class="btn" href="#report" id="d-err" style="text-decoration:none;display:inline-flex;align-items:center">이 의원 오류 신고</a>' + (safeUrl(s.u) ? '<a class="btn" href="' + esc(safeUrl(s.u)) + '" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">' + (SC.filter((x) => x.c === s.c && x.u === s.u).length > 2 ? '의회 의원 소개 (목록)' : '의회 공식 프로필') + '</a>' : '') + '</div><p class="sub" id="d-msg" role="status"></p></div>' +
     '<div><h2 class="h2">평가 항목 레이더</h2><p class="sub">점선 축은 미수집 항목입니다. 0점이 아니라 비어 있는 것이라, 수집된 축만 이어집니다.</p><div class="fig" role="img" aria-label="' + esc(s.n) + ' 항목별 점수 레이더"><svg id="d-radar"></svg></div></div></div></div>' +
     refHtml(s) + commHtml(mid) + '<div class="card" style="margin-top:16px"><h2 class="h2">근거 ' + acts.length + '건</h2><p class="sub">제목을 누르면 의회 공식 페이지가 열립니다.</p>' + (ACT_FAIL[s.c] ? LOAD_ERR : '') + '<div class="scroll"><table class="stack"><thead><tr><th>번호</th><th>활동일</th><th>항목</th><th>내용</th><th>회기·의안</th><th>수집일</th><th>검증</th></tr></thead><tbody>' +
     (acts.map((a) => '<tr><td data-l="번호" class="nw">' + esc(a.id) + '</td><td data-l="활동일" class="nw">' + esc(a.d) + '</td><td data-l="항목">' + esc(TYPE_LABEL[a.t]) + '</td><td data-l="내용">' + (safeUrl(a.u) ? '<a href="' + esc(safeUrl(a.u)) + '" target="_blank" rel="noopener">' + esc(a.ti) + '</a>' : esc(a.ti)) + ordTag(a) + '</td><td data-l="회기·의안">' + esc(a.b ? '의안 제' + a.b + '호' : a.s) + '</td><td data-l="수집일" class="nw">' + esc(a.c) + '</td><td data-l="검증"><span class="vs ' + (vLabel(a) === '원문 대조 완료' ? 'ok' : vLabel(a) === '대표발의자 확인 중' ? 'warn' : 'link') + '">' + esc(vLabel(a)) + '</span></td></tr>').join('') || '<tr><td colspan="7">제10대 기간 중 수집된 근거가 없습니다.</td></tr>') + '</tbody></table></div></div>';
   radar(document.getElementById('d-radar'), [s]);
   document.getElementById('d-cmp').addEventListener('click', () => { if (cmp.includes(mid)) cmp = cmp.filter((x) => x !== mid); else if (cmp.length < 4) cmp.push(mid); store.set('cmp', cmp); renderMember(mid); });
   document.querySelectorAll('#d-err, [data-ref-err]').forEach((x) => x.addEventListener('click', () => { pendingReport = mid; }));
+  document.getElementById('d-share').addEventListener('click', () => shareLink(s.council.name + ' ' + s.n + ' 의원 의정활동 기록', hashId(mid)));
   document.getElementById('d-rep').addEventListener('click', () => saveFile(s.n + '_의정활동_리포트.html', reportHtml(s, acts), 'text/html', 'd-msg'));
 }
 let pendingReport = '';
@@ -1682,6 +1690,18 @@ async function saveFile(name, data, type, msgId) {
 }
 document.getElementById('x-members').addEventListener('click', () => saveFile('우리동네의원_점수.csv', memberCsv(), 'text/csv', 'x-msg'));
 document.getElementById('x-acts').addEventListener('click', async () => { await ensureActs([...new Set(DATA.members.map((m) => m.c))]); saveFile('우리동네의원_근거전체.csv', actsCsv(), 'text/csv', 'x-msg'); });
+// 링크 공유: 휴대전화는 기본 공유 창, 없으면 링크 복사, 복사도 막히면 주소를 보여 준다. 주소는 어디서 열었든 공식 사이트로 통일한다.
+const SITE_URL = 'https://bluesocks.netlify.app/';
+let shareTimer;
+async function shareLink(title, hash) {
+  const url = SITE_URL + (hash ? '#' + encodeURIComponent(hash) : ''), m = document.getElementById('share-msg');
+  clearTimeout(shareTimer); m.textContent = '';
+  if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { await navigator.share({title, text: title, url}); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+  let ok = true; try { await navigator.clipboard.writeText(url); } catch (e) { ok = false; }
+  m.innerHTML = ok ? '링크를 복사했습니다. 카카오톡 대화창에 붙여 넣으세요.' : '아래 주소를 길게 누르거나 선택해 복사하세요.<br><span style="user-select:all;-webkit-user-select:all;overflow-wrap:anywhere">' + esc(url) + '</span>';
+  shareTimer = setTimeout(() => { m.textContent = ''; }, ok ? 4000 : 20000);
+}
+['home-share', 'top-share'].forEach((id) => document.getElementById(id).addEventListener('click', () => shareLink('우리 동네 의원들은 얼만큼 일할까?', '')));
 async function copyText(t, msgId) { const m = document.getElementById(msgId); try { await navigator.clipboard.writeText(t); m.textContent = '복사했습니다.'; } catch (e) { m.textContent = '복사가 막혀 있습니다.'; } }
 document.getElementById('x-copy').addEventListener('click', () => copyText(memberCsv().slice(1), 'x-msg'));
 document.getElementById('r-copy').addEventListener('click', () => copyText(store.get('reports', []).map((r) => [r.at, byId[r.member] ? byId[r.member].n : r.member, r.kind, r.eid, r.body, r.url, r.contact].join(' | ')).join('\n') || '접수된 신고 없음', 'x-msg'));
